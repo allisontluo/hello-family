@@ -19,7 +19,7 @@ Open `http://localhost:8080/`. Use Safari on a supported Apple device with FaceT
 
 - **Practice a call** → open a practice call → choose Alex → start the practice video → end the call. Move back a step at any point, or repeat from the start after finishing.
 - **Demo sign-in** → create a sample profile or choose an existing one in the browser → resume its checkpoint. Sign out to switch profiles. Create a profile during a guest session to carry the current checkpoint into it.
-- **Start a FaceTime call** → enter a FaceTime phone number or email → correct invalid input if needed → open the Apple FaceTime handoff. Use the top links to jump between sections. Search iPhone guides accepts familiar terms such as `wifi`, `pictures`, and `font size`.
+- **Start a FaceTime call** → enter a FaceTime phone number or email → correct invalid input if needed → open the Apple FaceTime handoff. Use the sticky top links to jump between sections. The current section is highlighted as you scroll. Search iPhone guides accepts familiar terms such as `wifi`, `pictures`, and `font size`.
 
 ## Technical decision
 
