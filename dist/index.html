@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Start a FaceTime call and learn everyday iPhone tasks with clear, step-by-step guides.">
+<title>Hello, Family · iPhone Help</title>
+<link rel="stylesheet" href="style.css">
+<script src="site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap masthead" id="top">
+<a class="brand" href="#top">Hello, Family<span>.</span></a>
+<a class="nav" href="#guides">iPhone guides</a>
+</header>
+<main id="main">
+<section class="hero" aria-labelledby="hero-title">
+<div class="wrap hero-grid">
+<div class="intro">
+<h1 id="hero-title">Let’s FaceTime.</h1>
+<p>See the people you love. Start a video call using their phone number or FaceTime email address.</p>
+<button class="primary" id="open-call" type="button">Start a FaceTime call</button>
+<a class="secondary" href="#face-help">Learn how to call</a>
+</div>
+<div class="hero-photo"><img src="family.jpg" width="1200" height="900" alt="A smiling woman waves to someone on her phone."></div>
+</div>
+</section>
+<section class="wrap guides" id="guides" aria-labelledby="guides-title">
+<h2 id="guides-title">Everyday iPhone guides</h2>
+<p>Choose a task and follow the steps at your own pace.</p>
+<div class="guide-list">
+<details><summary>Send a photo to family</summary><div class="steps"><ol>
+<li>Open <strong>Photos</strong> and tap the photo you want to send.</li>
+<li>Tap <strong>Share</strong>, the square with an arrow pointing up.</li>
+<li>Tap <strong>Messages</strong> and enter your family member’s name or number in the <strong>To</strong> field.</li>
+<li>Tap the <strong>Send</strong> button next to the photo.</li>
+</ol></div></details>
+<details><summary>Connect to Wi-Fi</summary><div class="steps"><ol>
+<li>Open <strong>Settings</strong> and tap <strong>Wi-Fi</strong>.</li>
+<li>Turn on <strong>Wi-Fi</strong>, then tap the name of your network.</li>
+<li>Enter the Wi-Fi password if asked and tap <strong>Join</strong>.</li>
+<li>Look for a checkmark beside the network name. That means you’re connected.</li>
+</ol></div></details>
+<details><summary>Get directions with Google Maps</summary><div class="steps"><ol>
+<li>Open <strong>Google Maps</strong>. If asked, allow it to use your location while you use the app.</li>
+<li>Tap the search box and enter a place or an address.</li>
+<li>Tap the place you want, then tap <strong>Directions</strong>.</li>
+<li>Choose how you’ll travel. Tap <strong>Start</strong> to begin navigation.</li>
+</ol><a href="https://support.google.com/maps/answer/3273406?co=GENIE.Platform%3DiOS">Google Maps navigation help</a></div></details>
+<details><summary>Make text bigger</summary><div class="steps"><ol>
+<li>Open <strong>Settings</strong> and tap <strong>Display &amp; Brightness</strong>.</li>
+<li>Tap <strong>Text Size</strong>.</li>
+<li>Move the slider to the right until the example text is easy to read.</li>
+</ol><p>For more sizes, go to <strong>Settings</strong>, then <strong>Accessibility</strong>, then <strong>Display &amp; Text Size</strong>. Choose <strong>Larger Text</strong> and turn on <strong>Larger Accessibility Sizes</strong>.</p></div></details>
+<details><summary>Download an app</summary><div class="steps"><ol>
+<li>Open the <strong>App Store</strong>.</li>
+<li>Tap <strong>Search</strong> and type the app’s name.</li>
+<li>Tap <strong>Get</strong> or review the price before buying.</li>
+<li>Follow the prompts to confirm, then tap <strong>Open</strong> when the download finishes.</li>
+</ol></div></details>
+<details><summary>Scan a QR code</summary><div class="steps"><ol>
+<li>Open the <strong>Camera</strong> app and select the rear camera.</li>
+<li>Point the camera at the QR code so the whole square is visible. Hold still for a moment.</li>
+<li>Tap the link that appears if you trust the source.</li>
+</ol></div></details>
+</div>
+</section>
+<section class="help" id="face-help">
+<div class="wrap help-grid">
+<h2>How to use FaceTime</h2>
+<div><ol>
+<li>On your iPhone or iPad, make sure you’re online and FaceTime is turned on in <strong>Settings</strong>, under <strong>Apps</strong>, then <strong>FaceTime</strong>.</li>
+<li>Open the <strong>FaceTime</strong> app and tap <strong>New FaceTime</strong>.</li>
+<li>Enter the person’s name, phone number, or FaceTime email address. Choose the right person and tap <strong>FaceTime</strong> for video.</li>
+</ol><a href="https://support.apple.com/en-us/guide/iphone/iph7801d5771/ios">Apple’s FaceTime instructions</a></div>
+</div>
+</section>
+</main>
+<footer class="wrap masthead"><span class="brand">Hello, Family<span>.</span></span><a class="nav" href="#top">Back to top</a></footer>
+<dialog id="call" aria-labelledby="call-title">
+<h2 id="call-title">Start a FaceTime call</h2>
+<p id="call-tip">Use an Apple device with FaceTime set up. The device may ask you to confirm the call.</p>
+<form id="call-form" novalidate>
+<label for="recipient">Phone number or FaceTime email</label>
+<input id="recipient" name="recipient" type="text" placeholder="Phone number or email" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="call-tip call-error" required>
+<p id="call-error" role="alert" hidden></p>
+<div class="actions"><button class="primary" type="submit">Call with FaceTime</button><button id="close-call" class="outline" type="button">Cancel</button></div>
+</form>
+<a class="secondary" href="#face-help" id="call-help">Help with FaceTime</a>
+</dialog>
+</body>
+</html>
