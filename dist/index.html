@@ -5,23 +5,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Start a FaceTime call and learn everyday iPhone tasks with clear, step-by-step guides.">
 <title>Hello, Family · iPhone Help</title>
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 <script src="site.js" defer></script>
 <script src="practice.js" defer></script>
 <script src="guide-search.js" defer></script>
+<script src="section-navigation.js" defer></script>
 </head>
-<body>
+<body id="top">
 <a class="skip" href="#main">Skip to content</a>
-<header id="top">
+<header class="section-bar" id="section-bar">
 <div class="wrap masthead">
 <a class="brand" href="#top">Hello, Family<span>.</span></a>
 <nav class="site-nav" aria-label="Main navigation">
 <a class="nav" href="#call-section">Call</a>
 <a class="nav" href="#practice">Practice</a>
-<a class="nav" href="#guides">iPhone guides</a>
-<a class="nav" href="#face-help">FaceTime help</a>
+<a class="nav" href="#guides" aria-label="iPhone guides">Guides</a>
+<a class="nav" href="#face-help" aria-label="FaceTime help">Help</a>
 </nav>
 </div>
+</header>
 <form class="wrap guide-search" id="guide-search" role="search" aria-label="iPhone guides" hidden>
 <label for="guide-query">Search iPhone guides</label>
 <div class="search-controls">
@@ -29,7 +31,6 @@
 <button class="outline" type="submit">Search</button>
 </div>
 </form>
-</header>
 <main id="main" tabindex="-1">
 <section class="hero" id="call-section" aria-labelledby="hero-title">
 <div class="wrap hero-grid">
@@ -106,9 +107,9 @@
 </ol></div></details>
 </div>
 </section>
-<section class="help" id="face-help">
+<section class="help" id="face-help" aria-labelledby="face-help-title">
 <div class="wrap help-grid">
-<h2>How to use FaceTime</h2>
+<h2 id="face-help-title">How to use FaceTime</h2>
 <div><ol>
 <li>On your iPhone or iPad, make sure you’re online and FaceTime is turned on in <strong>Settings</strong>, under <strong>Apps</strong>, then <strong>FaceTime</strong>.</li>
 <li>Open the <strong>FaceTime</strong> app and tap <strong>New Call</strong> or <strong>New FaceTime</strong>, depending on your iOS version.</li>
