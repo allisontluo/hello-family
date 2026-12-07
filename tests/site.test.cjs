@@ -4,10 +4,11 @@ const path = require("node:path");
 const test = require("node:test");
 const vm = require("node:vm");
 
-function browser(script, storage = new Map()) {
+function browser(script, storage = new Map(), guides = []) {
   function element() {
     return {
       children: [],
+      value: "",
       classList: { toggle() {} },
       events: new Map(),
       setAttribute() {},
@@ -33,7 +34,8 @@ function browser(script, storage = new Map()) {
   const document = {
     getElementById: get,
     querySelector: get,
-    querySelectorAll: () => Array.from({ length: 4 }, element),
+    querySelectorAll: (selector) =>
+      selector === ".guide-list details" ? guides : Array.from({ length: 4 }, element),
     createElement: element,
   };
   const localStorage = {
@@ -115,4 +117,33 @@ test("real FaceTime form validates and formats numbers and email addresses", () 
   assert.equal(window.location.href, "facetime:+14155550100");
   submit("example@example.com");
   assert.equal(window.location.href, "facetime:example@example.com");
+});
+
+test("guide search matches familiar terms and recovers from an empty result", () => {
+  const details = [
+    { textContent: "Send a photo to family", dataset: { search: "pictures share" } },
+    { textContent: "Connect to Wi-Fi", dataset: { search: "wifi wireless internet" } },
+  ];
+  const { get, window } = browser("guide-search.js", new Map(), details);
+  const query = get("guide-query");
+  const search = (value) => {
+    query.value = value;
+    get("guide-search").dispatch("submit");
+  };
+
+  search("Wi‑Fi");
+  assert.deepEqual(details.map((guide) => guide.hidden), [true, false]);
+  assert.equal(get("guide-results").textContent, "1 guide found.");
+  assert.equal(window.location.hash, "guides");
+
+  search("SHARE PICTURES");
+  assert.deepEqual(details.map((guide) => guide.hidden), [false, true]);
+  search("weather");
+  assert.deepEqual(details.map((guide) => guide.hidden), [true, true]);
+  assert.match(get("guide-results").textContent, /No guides found/);
+
+  get("clear-guide-search").dispatch("click");
+  assert.equal(query.value, "");
+  assert.deepEqual(details.map((guide) => guide.hidden), [false, false]);
+  assert.equal(get("clear-guide-search").hidden, true);
 });
