@@ -71,3 +71,33 @@ input[aria-invalid="true"] { border-color: #9c2222; }
   .guides > p { margin: .65rem 0 1.15rem; }
   .help h2 { margin-bottom: 1rem; }
 }
+
+[hidden] { display: none !important; }
+select { font: inherit; }
+.site-nav { display: flex; align-items: center; gap: 0 clamp(.75rem, 3vw, 1.8rem); flex-wrap: wrap; }
+.nav-button { background: none; border: 0; color: inherit; text-decoration: underline; text-underline-offset: .24em; cursor: pointer; }
+.nav, .secondary { min-height: 44px; display: flex; align-items: center; }
+.practice { background: #e6eddd; }
+.practice-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 1.4rem 2rem;
+  align-items: start;
+  padding-block: clamp(2.5rem, 5vw, 4.5rem);
+}
+.practice-intro p { max-width: 30ch; margin-top: 1rem; }
+.practice-panel { min-width: 0; background: var(--paper); padding: clamp(1rem, 3.7vw, 2.3rem); }
+.practice-progress { font-size: .95rem; font-weight: 720; }
+.progress-track { display: flex; gap: .32rem; margin-block: .65rem 1.1rem; }
+.progress-track span { flex: 1; background: #dbe4d1; height: .44rem; }
+.progress-track .filled { background: #507744; }
+.practice-panel h3, #profile h3 { margin: 0 0 .55rem; font-size: clamp(1.3rem, 3vw, 2rem); line-height: 1.2; letter-spacing: -.025em; overflow-wrap: anywhere; }
+.practice-panel h3:focus { outline-offset: 2px; }
+.practice-save, .profile-status { color: #395136; margin-top: 1rem; font-size: .95rem; }
+#profile-existing { margin-top: 1.1rem; }
+#profile select { color: var(--ink); background: white; width: 100%; border: 2px solid #5e6b57; border-radius: .35rem; padding: .45rem .65rem; min-height: 3rem; }
+.accessibility { padding-bottom: 1.4rem; }
+@media (max-width: 47rem) {
+  .practice-grid { grid-template-columns: minmax(0, 1fr); }
+  .masthead { padding-block: .55rem; }
+}

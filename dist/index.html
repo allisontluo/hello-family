@@ -7,23 +7,47 @@
 <title>Hello, Family · iPhone Help</title>
 <link rel="stylesheet" href="style.css">
 <script src="site.js" defer></script>
+<script src="practice.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="wrap masthead" id="top">
 <a class="brand" href="#top">Hello, Family<span>.</span></a>
+<nav class="site-nav" aria-label="Main navigation">
 <a class="nav" href="#guides">iPhone guides</a>
+<button class="nav nav-button" id="open-profile" type="button" aria-haspopup="dialog" hidden>Demo sign-in</button>
+</nav>
 </header>
-<main id="main">
+<main id="main" tabindex="-1">
 <section class="hero" aria-labelledby="hero-title">
 <div class="wrap hero-grid">
 <div class="intro">
 <h1 id="hero-title">Let’s FaceTime.</h1>
 <p>See the people you love. Start a video call using their phone number or FaceTime email address.</p>
 <button class="primary" id="open-call" type="button">Start a FaceTime call</button>
-<a class="secondary" href="#face-help">Learn how to call</a>
+<a class="secondary" href="#practice">Practice a call</a>
 </div>
 <div class="hero-photo"><img src="family.jpg" width="1200" height="900" alt="A smiling woman waves to someone on her phone."></div>
+</div>
+</section>
+<section class="practice" id="practice" aria-labelledby="practice-title">
+<div class="wrap practice-grid">
+<div class="practice-intro">
+<h2 id="practice-title">Try a practice call</h2>
+<p>Practice starting and ending a FaceTime call with Alex, a sample contact. This exercise stays on this page.</p>
+<a class="secondary" href="#face-help">Read the iPhone steps</a>
+</div>
+<div class="practice-panel" id="practice-panel" hidden>
+<p class="practice-progress" id="practice-progress"></p>
+<div class="progress-track" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+<h3 id="practice-step" tabindex="-1" aria-describedby="practice-progress practice-instruction"></h3>
+<p id="practice-instruction"></p>
+<div class="actions">
+<button class="primary" id="practice-next" type="button"></button>
+<button class="outline" id="practice-back" type="button">Previous step</button>
+</div>
+<p class="practice-save" id="practice-save" role="status"></p>
+</div>
 </div>
 </section>
 <section class="wrap guides" id="guides" aria-labelledby="guides-title">
@@ -71,13 +95,21 @@
 <h2>How to use FaceTime</h2>
 <div><ol>
 <li>On your iPhone or iPad, make sure you’re online and FaceTime is turned on in <strong>Settings</strong>, under <strong>Apps</strong>, then <strong>FaceTime</strong>.</li>
-<li>Open the <strong>FaceTime</strong> app and tap <strong>New FaceTime</strong>.</li>
+<li>Open the <strong>FaceTime</strong> app and tap <strong>New Call</strong> or <strong>New FaceTime</strong>, depending on your iOS version.</li>
 <li>Enter the person’s name, phone number, or FaceTime email address. Choose the right person and tap <strong>FaceTime</strong> for video.</li>
 </ol><a href="https://support.apple.com/en-us/guide/iphone/iph7801d5771/ios">Apple’s FaceTime instructions</a></div>
 </div>
 </section>
 </main>
-<footer class="wrap masthead"><span class="brand">Hello, Family<span>.</span></span><a class="nav" href="#top">Back to top</a></footer>
+<footer class="wrap">
+<div class="masthead"><span class="brand">Hello, Family<span>.</span></span><a class="nav" href="#top">Back to top</a></div>
+<div class="accessibility">
+<details>
+<summary>Accessibility and device support</summary>
+<div class="steps"><p>Use the site with a keyboard or enlarge it with your browser’s zoom controls. Guides are written for iPhone. A real call opens FaceTime on a supported Apple device. The practice exercise works in the browser.</p></div>
+</details>
+</div>
+</footer>
 <dialog id="call" aria-labelledby="call-title">
 <h2 id="call-title">Start a FaceTime call</h2>
 <p id="call-tip">Use an Apple device with FaceTime set up. The device may ask you to confirm the call.</p>
@@ -88,6 +120,27 @@
 <div class="actions"><button class="primary" type="submit">Call with FaceTime</button><button id="close-call" class="outline" type="button">Cancel</button></div>
 </form>
 <a class="secondary" href="#face-help" id="call-help">Help with FaceTime</a>
+</dialog>
+<dialog id="profile" aria-labelledby="profile-title">
+<h2 id="profile-title">Demo sign-in</h2>
+<p>Save your practice step in this browser with a sample profile. Anyone using this browser can open a demo profile.</p>
+<div id="profile-signed-in" hidden>
+<p class="profile-status" id="profile-current"></p>
+<div class="actions"><button class="outline" id="profile-sign-out" type="button">Sign out</button></div>
+</div>
+<div id="profile-signed-out">
+<div id="profile-existing" hidden>
+<h3>Sign in to an existing demo</h3>
+<div class="actions" id="profile-list"></div>
+</div>
+<form id="profile-create">
+<label for="profile-name">Choose a sample name</label>
+<select id="profile-name" required></select>
+<div class="actions"><button class="primary" type="submit">Create demo profile</button></div>
+</form>
+</div>
+<p class="profile-status" id="profile-message" role="status" hidden></p>
+<div class="actions"><button class="outline" id="close-profile" type="button">Close</button></div>
 </dialog>
 </body>
 </html>

@@ -1,5 +1,34 @@
 # Hello, Family
 
-A small website for older adults to start a FaceTime call and learn six everyday iPhone tasks.
+[Open the website](https://allisontluo.github.io/hello-family/)
 
-Open `dist/index.html` in a browser or serve the `dist` folder with any static web server. The site needs no build step. For a FaceTime call, use Safari on an Apple device with FaceTime set up. The site hands the destination directly to the device through a FaceTime link.
+Hello, Family helps older adults get comfortable with everyday iPhone tasks. The main tasks are to rehearse a FaceTime call, start a real call with someone you know, and find instructions for an everyday task such as sending a family photo or joining Wi-Fi.
+
+## Run and test
+
+Open `dist/index.html` in a browser, or serve the `dist` folder for consistent browser storage behavior.
+
+```sh
+python3 -m http.server 8080 --directory dist
+node --test
+```
+
+Open `http://localhost:8080/`. Use Safari on a supported Apple device with FaceTime set up to try a real call. For testing, start in the practice flow with the built-in sample contact.
+
+## Task flows
+
+- **Practice a call** → open a practice call → choose Alex → start the practice video → end the call. Move back a step at any point, or repeat from the start after finishing.
+- **Demo sign-in** → create a sample profile or choose an existing one in the browser → resume its checkpoint. Sign out to switch profiles. Create a profile during a guest session to carry the current checkpoint into it.
+- **Start a FaceTime call** → enter a FaceTime phone number or email → correct invalid input if needed → open the Apple FaceTime handoff. The six guides are available directly from the main navigation.
+
+## Technical decision
+
+This classroom prototype uses static HTML, CSS and browser JavaScript so GitHub Pages can serve it without a backend or a build step. Its proposed scope uses simulated sign-in with three fixed sample profiles. Browser storage contains the selected sample profile and practice step. Profiles persist on reload and can be reopened on the same browser after signing out. They are shared by anyone using that browser, do not transfer between devices, and cannot be recovered after browser data is cleared. The site collects no credentials. The destination for a real call is sent to the device through a FaceTime link and is never saved by the site. `dist/practice.js` owns the lesson and demo state. `dist/site.js` validates the real call form.
+
+## Design and verification
+
+The interface uses system fonts, large tap targets, visible focus, and high-contrast dark green and lime action colors. The lesson shows one step at a time, with a written step count and a back button. The sign-in demo uses preset labels so people can try it without an email address. The real call and written guides are available as a guest. The layout uses no required animation, and the static files weigh about 397 KB against a 1 MB project target.
+
+Automated tests cover guest completion and restart, profile persistence and sign-out, damaged or blocked storage, and call-address validation. Browser checks exercised keyboard activation, focus on the next lesson heading, reload recovery, sign-out, return to the saved step, and layouts at 360, 768, and 1280 px. A local axe scan found zero automated violations across ten checked states, including the lesson, both dialogs, and expanded guides. A participant usability study, peer review, full screen reader walkthrough, and device-to-device call are outstanding.
+
+Codex read the assignment reference and helped implement and test this revision. Project decisions and future participant findings should be reviewed and recorded by the student.
