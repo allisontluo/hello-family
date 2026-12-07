@@ -4,9 +4,10 @@
   const heading = document.getElementById("guides-title");
   const results = document.getElementById("guide-results");
   const clear = document.getElementById("clear-guide-search");
-  const guides = [...document.querySelectorAll(".guide-list details")].map((detail) => ({
-    detail,
-    terms: normalize(detail.textContent + " " + (detail.dataset.search ?? "")),
+  const filler = new Set(["a", "an", "can", "do", "how", "i", "my", "the", "to", "you"]);
+  const guides = [...document.querySelectorAll(".guide-list [data-search]")].map((guide) => ({
+    guide,
+    terms: normalize(guide.textContent + " " + (guide.dataset.search ?? "")),
   }));
 
   function normalize(text) {
@@ -15,12 +16,12 @@
 
   function showMatches() {
     const search = normalize(query.value);
-    const words = search ? search.split(" ") : [];
+    const words = search.split(" ").filter((word) => word && !filler.has(word));
     let matches = 0;
 
-    for (const { detail, terms } of guides) {
+    for (const { guide, terms } of guides) {
       const found = words.every((word) => terms.includes(word));
-      detail.hidden = !found;
+      guide.hidden = !found;
       if (found) matches += 1;
     }
 
@@ -32,6 +33,20 @@
     } else {
       results.textContent = matches === 1 ? "1 guide found." : `${matches} guides found.`;
     }
+  }
+
+  function resetSearch() {
+    query.value = "";
+    showMatches();
+  }
+
+  function openLinkedGuide() {
+    const match = guides.find(({ guide }) => guide.id && `#${guide.id}` === window.location.hash);
+    if (!match) return;
+    if (match.guide.hidden) resetSearch();
+    match.guide.open = true;
+    match.guide.querySelector("summary").focus({ preventScroll: true });
+    match.guide.scrollIntoView({ block: "start" });
   }
 
   form.addEventListener("submit", (event) => {
@@ -46,11 +61,20 @@
   });
 
   clear.addEventListener("click", () => {
-    query.value = "";
-    showMatches();
+    resetSearch();
     heading.focus();
   });
 
+  for (const link of document.querySelectorAll('a[href="#guides"]')) {
+    link.addEventListener("click", resetSearch);
+  }
+  for (const link of document.querySelectorAll(".topic-link")) {
+    link.addEventListener("click", () => {
+      if (link.hash === window.location.hash) openLinkedGuide();
+    });
+  }
+  window.addEventListener("hashchange", openLinkedGuide);
   showMatches();
   form.hidden = false;
+  openLinkedGuide();
 })();

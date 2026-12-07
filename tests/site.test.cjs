@@ -30,12 +30,16 @@ function browser(script, storage = new Map(), guides = []) {
     return elements.get(id);
   }
 
-  const window = { location: { href: "" }, addEventListener() {} };
+  const window = element();
+  window.location = { href: "" };
   const document = {
     getElementById: get,
     querySelector: get,
-    querySelectorAll: (selector) =>
-      selector === ".guide-list details" ? guides : Array.from({ length: 4 }, element),
+    querySelectorAll: (selector) => {
+      if (selector === ".guide-list [data-search]") return guides;
+      if (selector === ".progress-track span") return Array.from({ length: 4 }, element);
+      return [];
+    },
     createElement: element,
   };
   const localStorage = {
@@ -136,7 +140,7 @@ test("guide search matches familiar terms and recovers from an empty result", ()
   assert.equal(get("guide-results").textContent, "1 guide found.");
   assert.equal(window.location.hash, "guides");
 
-  search("SHARE PICTURES");
+  search("How do I SHARE PICTURES?");
   assert.deepEqual(details.map((guide) => guide.hidden), [false, true]);
   search("weather");
   assert.deepEqual(details.map((guide) => guide.hidden), [true, true]);
@@ -146,4 +150,27 @@ test("guide search matches familiar terms and recovers from an empty result", ()
   assert.equal(query.value, "");
   assert.deepEqual(details.map((guide) => guide.hidden), [false, false]);
   assert.equal(get("clear-guide-search").hidden, true);
+});
+
+test("a homepage topic opens its guide even when search hid it", () => {
+  let focused = false;
+  let scrolled = false;
+  const photos = {
+    id: "guide-photos",
+    textContent: "Share photos",
+    dataset: { search: "pictures" },
+    querySelector: () => ({ focus() { focused = true; } }),
+    scrollIntoView() { scrolled = true; },
+  };
+  const { get, window } = browser("guide-search.js", new Map(), [photos]);
+  get("guide-query").value = "scams";
+  get("guide-search").dispatch("submit");
+  assert.equal(photos.hidden, true);
+
+  window.location.hash = "#guide-photos";
+  window.dispatch("hashchange");
+  assert.equal(photos.hidden, false);
+  assert.equal(photos.open, true);
+  assert.equal(get("guide-query").value, "");
+  assert.equal(focused && scrolled, true);
 });

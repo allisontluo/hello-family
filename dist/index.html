@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Start a FaceTime call and learn everyday iPhone tasks with clear, step-by-step guides.">
 <title>Hello, Family · iPhone Help</title>
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 <script src="site.js" defer></script>
 <script src="practice.js" defer></script>
-<script src="guide-search.js" defer></script>
+<script src="guide-search.js?v=2" defer></script>
 <script src="section-navigation.js" defer></script>
 </head>
 <body id="top">
@@ -17,6 +17,7 @@
 <div class="wrap masthead">
 <a class="brand" href="#top">Hello, Family<span>.</span></a>
 <nav class="site-nav" aria-label="Main navigation">
+<a class="nav" href="#home">Home</a>
 <a class="nav" href="#call-section">Call</a>
 <a class="nav" href="#practice">Practice</a>
 <a class="nav" href="#guides" aria-label="iPhone guides">Guides</a>
@@ -24,18 +25,30 @@
 </nav>
 </div>
 </header>
-<form class="wrap guide-search" id="guide-search" role="search" aria-label="iPhone guides" hidden>
-<label for="guide-query">Search iPhone guides</label>
+<main id="main" tabindex="-1">
+<section class="wrap home" id="home" aria-labelledby="home-title">
+<h1 id="home-title">What would you like to learn?</h1>
+<p>Step-by-step help with your iPhone.</p>
+<form class="guide-search" id="guide-search" role="search" aria-label="Tutorials" hidden>
+<label for="guide-query">Search tutorials</label>
 <div class="search-controls">
-<input id="guide-query" type="search" name="q" placeholder="Try Wi-Fi or photos" autocomplete="off">
+<input id="guide-query" type="search" name="q" placeholder="Try photos or scams" autocomplete="off">
 <button class="outline" type="submit">Search</button>
 </div>
 </form>
-<main id="main" tabindex="-1">
+<ul class="topic-grid">
+<li><a class="topic-link topic-sky" href="#call-section"><img src="guide-art/video-call.webp" width="160" height="160" alt=""><span>Make a video call</span></a></li>
+<li><a class="topic-link topic-peach" href="#guide-photos"><img src="guide-art/photos.webp" width="160" height="160" alt=""><span>Share photos</span></a></li>
+<li><a class="topic-link topic-mint" href="#guide-wifi"><img src="guide-art/wifi.webp" width="160" height="160" alt=""><span>Connect to Wi-Fi</span></a></li>
+<li><a class="topic-link topic-gold" href="#guide-text"><img src="guide-art/text-size.webp" width="160" height="160" alt=""><span>Make text bigger</span></a></li>
+<li><a class="topic-link topic-gold" href="#guide-scams"><img src="guide-art/scams.webp" width="160" height="160" alt=""><span>Spotting scams</span></a></li>
+<li><a class="topic-link topic-sky" href="#guides"><img src="guide-art/all-guides.webp" width="160" height="160" alt=""><span>All iPhone guides</span></a></li>
+</ul>
+</section>
 <section class="hero" id="call-section" aria-labelledby="hero-title">
 <div class="wrap hero-grid">
 <div class="intro">
-<h1 id="hero-title">Let’s FaceTime.</h1>
+<h2 id="hero-title">Let’s FaceTime.</h2>
 <p>Call someone you love using their phone number or FaceTime email address.</p>
 <button class="primary" id="open-call" type="button">Start a FaceTime call</button>
 <a class="secondary" href="#practice">Practice a call</a>
@@ -71,13 +84,13 @@
 <button class="outline" id="clear-guide-search" type="button" hidden>Show all guides</button>
 </div>
 <div class="guide-list">
-<details data-search="pictures images share texting"><summary><img src="guide-art/photos.webp" width="160" height="160" alt="" loading="lazy"><span>Send a photo to family</span></summary><div class="steps"><ol>
+<details id="guide-photos" data-search="pictures images share texting"><summary><img src="guide-art/photos.webp" width="160" height="160" alt="" loading="lazy"><span>Send a photo to family</span></summary><div class="steps"><ol>
 <li>Open <strong>Photos</strong> and tap the photo you want to send.</li>
 <li>Tap <strong>Share</strong>, the square with an arrow pointing up.</li>
 <li>Tap <strong>Messages</strong> and enter your family member’s name or number in the <strong>To</strong> field.</li>
 <li>Tap the <strong>Send</strong> button next to the photo.</li>
 </ol></div></details>
-<details data-search="wifi wireless internet network hotspot"><summary><img src="guide-art/wifi.webp" width="160" height="160" alt="" loading="lazy"><span>Connect to Wi-Fi</span></summary><div class="steps"><ol>
+<details id="guide-wifi" data-search="wifi wireless internet network hotspot"><summary><img src="guide-art/wifi.webp" width="160" height="160" alt="" loading="lazy"><span>Connect to Wi-Fi</span></summary><div class="steps"><ol>
 <li>Open <strong>Settings</strong> and tap <strong>Wi-Fi</strong>.</li>
 <li>Turn on <strong>Wi-Fi</strong>, then tap the name of your network.</li>
 <li>Enter the Wi-Fi password if asked and tap <strong>Join</strong>.</li>
@@ -89,7 +102,7 @@
 <li>Tap the place you want, then tap <strong>Directions</strong>.</li>
 <li>Choose how you’ll travel. Tap <strong>Start</strong> to begin navigation.</li>
 </ol><a href="https://support.google.com/maps/answer/3273406?co=GENIE.Platform%3DiOS">Google Maps navigation help</a></div></details>
-<details data-search="font size increase enlarge letters zoom"><summary><img src="guide-art/text-size.webp" width="160" height="160" alt="" loading="lazy"><span>Make text bigger</span></summary><div class="steps"><ol>
+<details id="guide-text" data-search="font size increase enlarge letters zoom"><summary><img src="guide-art/text-size.webp" width="160" height="160" alt="" loading="lazy"><span>Make text bigger</span></summary><div class="steps"><ol>
 <li>Open <strong>Settings</strong> and tap <strong>Display &amp; Brightness</strong>.</li>
 <li>Tap <strong>Text Size</strong>.</li>
 <li>Move the slider to the right until the example text is easy to read.</li>
@@ -105,6 +118,16 @@
 <li>Point the camera at the QR code so the whole square is visible. Hold still for a moment.</li>
 <li>Tap the link that appears if you trust the source.</li>
 </ol></div></details>
+<details id="guide-scams" data-search="fraud phishing fake suspicious messages grandparent scam scammer"><summary><img src="guide-art/scams.webp" width="160" height="160" alt="" loading="lazy"><span>Spotting scams</span></summary><div class="steps">
+<ol>
+<li><strong>Pause if someone rushes you.</strong> Scammers may say you owe money, won a prize, or that a relative needs help.</li>
+<li><strong>Keep passwords and codes private.</strong> Leave unexpected links alone. Demands for gift cards, wire transfers, or cryptocurrency are warning signs.</li>
+<li><strong>Check the story.</strong> Hang up or close the message. Call your relative or the company using a number you already trust.</li>
+<li><strong>Get help.</strong> If you already sent money, contact your bank or payment service right away.</li>
+</ol>
+<p><a href="https://consumer.ftc.gov/articles/how-avoid-scam">Read more from the FTC</a><a href="https://reportfraud.ftc.gov/">Report a scam in the U.S.</a></p>
+</div></details>
+<a class="guide-link" href="#face-help" data-search="facetime face time video call family setup"><img src="guide-art/video-call.webp" width="160" height="160" alt="" loading="lazy"><span>Make a FaceTime call</span></a>
 </div>
 </section>
 <section class="help" id="face-help" aria-labelledby="face-help-title">
