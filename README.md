@@ -27,7 +27,7 @@ This classroom prototype uses static HTML, CSS and browser JavaScript so GitHub 
 
 ## Design and verification
 
-The interface uses system fonts, large tap targets, visible focus, and high-contrast dark green and lime action colors. The lesson shows one step at a time, with a written step count and a back button. The sign-in demo uses preset labels so people can try it without an email address. The real call and written guides are available as a guest. The layout uses no required animation, and the static files weigh about 397 KB against a 1 MB project target.
+The interface uses Atkinson Hyperlegible Next, large tap targets, visible focus, and a high-contrast navy, sky blue, and golden yellow palette. The lesson shows one step at a time, with a written step count and a back button. The sign-in demo uses preset labels so people can try it without an email address. The real call and written guides are available as a guest. The layout uses no required animation, and the static files weigh about 250 KB against a 1 MB project target. The English font subset is bundled locally with its SIL Open Font License in `dist/fonts/`. The hero uses an AI-generated cartoon illustration.
 
 Automated tests cover guest completion and restart, profile persistence and sign-out, damaged or blocked storage, and call-address validation. Browser checks exercised keyboard activation, focus on the next lesson heading, reload recovery, sign-out, return to the saved step, and layouts at 360, 768, and 1280 px. A local axe scan found zero automated violations across ten checked states, including the lesson, both dialogs, and expanded guides. A participant usability study, peer review, full screen reader walkthrough, and device-to-device call are outstanding.
 
