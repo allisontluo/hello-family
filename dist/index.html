@@ -5,37 +5,71 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Start a FaceTime call and learn everyday iPhone tasks with clear, step-by-step guides.">
 <title>Phone at Your Pace · iPhone Help</title>
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
+<script src="display-settings.js" defer></script>
 <script src="site.js" defer></script>
 <script src="practice.js" defer></script>
-<script src="guide-search.js?v=2" defer></script>
-<script src="section-navigation.js" defer></script>
+<script src="guide-search.js?v=3" defer></script>
+<script src="section-navigation.js?v=2" defer></script>
+<script src="nav-menus.js" defer></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
 <header class="section-bar" id="section-bar">
 <div class="wrap masthead">
+<div class="brand-group">
 <a class="brand" href="#top">Phone at Your Pace<span>.</span></a>
+<button class="display-trigger outline" id="open-display" type="button" aria-haspopup="dialog" hidden>Display</button>
+</div>
 <nav class="site-nav" aria-label="Main navigation">
 <a class="nav" href="#home">Home</a>
+<div class="nav-group">
 <a class="nav" href="#call-section">Call</a>
+<ul class="nav-dropdown" id="call-links" hidden>
+<li><a href="#open-call">Start a FaceTime call</a></li>
+<li><a href="#face-help">FaceTime instructions</a></li>
+</ul>
+</div>
+<div class="nav-group">
 <a class="nav" href="#practice">Practice</a>
+<ul class="nav-dropdown" id="practice-links" hidden>
+<li><a href="#practice-step">Practice lesson</a></li>
+<li><a href="#open-profile">Demo sign-in</a></li>
+</ul>
+</div>
+<div class="nav-group">
 <a class="nav" href="#guides" aria-label="iPhone guides">Guides</a>
+<ul class="nav-dropdown" id="guide-links" hidden>
+<li><a href="#guide-photos">Share photos</a></li>
+<li><a href="#guide-wifi">Connect to Wi-Fi</a></li>
+<li><a href="#guide-maps">Get directions</a></li>
+<li><a href="#guide-text">Make text bigger</a></li>
+<li><a href="#guide-download">Download an app</a></li>
+<li><a href="#guide-qr">Scan a QR code</a></li>
+<li><a href="#guide-scams">Spotting scams</a></li>
+</ul>
+</div>
+<div class="nav-group">
 <a class="nav" href="#face-help" aria-label="FaceTime help">Help</a>
+<ul class="nav-dropdown" id="help-links" hidden>
+<li><a href="#face-help">FaceTime help</a></li>
+<li><a href="#a11y-help">Accessibility and device support</a></li>
+</ul>
+</div>
 </nav>
 </div>
+<form class="wrap guide-search" id="guide-search" role="search" aria-label="Tutorials" hidden>
+<label class="sr-only" for="guide-query">Search tutorials</label>
+<div class="search-controls">
+<input id="guide-query" type="search" name="q" placeholder="Search tutorials" autocomplete="off">
+<button class="outline" type="submit">Search</button>
+</div>
+</form>
 </header>
 <main id="main" tabindex="-1">
 <section class="wrap home" id="home" aria-labelledby="home-title">
 <h1 id="home-title">What would you like to learn?</h1>
 <p>Step-by-step help with your iPhone.</p>
-<form class="guide-search" id="guide-search" role="search" aria-label="Tutorials" hidden>
-<label for="guide-query">Search tutorials</label>
-<div class="search-controls">
-<input id="guide-query" type="search" name="q" placeholder="Try photos or scams" autocomplete="off">
-<button class="outline" type="submit">Search</button>
-</div>
-</form>
 <ul class="topic-grid">
 <li><a class="topic-link" href="#call-section"><img src="guide-art/video-call.webp" width="160" height="160" alt=""><span>Make a video call</span></a></li>
 <li><a class="topic-link" href="#guide-photos"><img src="guide-art/photos.webp" width="160" height="160" alt=""><span>Share photos</span></a></li>
@@ -96,7 +130,7 @@
 <li>Enter the Wi-Fi password if asked and tap <strong>Join</strong>.</li>
 <li>Look for a checkmark beside the network name. That means you’re connected.</li>
 </ol></div></details>
-<details data-search="navigation gps driving walking route"><summary><img src="guide-art/maps.webp" width="160" height="160" alt="" loading="lazy"><span>Get directions with Google Maps</span></summary><div class="steps"><ol>
+<details id="guide-maps" data-search="navigation gps driving walking route"><summary><img src="guide-art/maps.webp" width="160" height="160" alt="" loading="lazy"><span>Get directions with Google Maps</span></summary><div class="steps"><ol>
 <li>Open <strong>Google Maps</strong>. If asked, allow it to use your location while you use the app.</li>
 <li>Tap the search box and enter a place or an address.</li>
 <li>Tap the place you want, then tap <strong>Directions</strong>.</li>
@@ -107,13 +141,13 @@
 <li>Tap <strong>Text Size</strong>.</li>
 <li>Move the slider to the right until the example text is easy to read.</li>
 </ol><p>For more sizes, go to <strong>Settings</strong>, then <strong>Accessibility</strong>, then <strong>Display &amp; Text Size</strong>. Choose <strong>Larger Text</strong> and turn on <strong>Larger Accessibility Sizes</strong>.</p></div></details>
-<details data-search="install apps applications"><summary><img src="guide-art/download.webp" width="160" height="160" alt="" loading="lazy"><span>Download an app</span></summary><div class="steps"><ol>
+<details id="guide-download" data-search="install apps applications"><summary><img src="guide-art/download.webp" width="160" height="160" alt="" loading="lazy"><span>Download an app</span></summary><div class="steps"><ol>
 <li>Open the <strong>App Store</strong>.</li>
 <li>Tap <strong>Search</strong> and type the app’s name.</li>
 <li>Tap <strong>Get</strong> or review the price before buying.</li>
 <li>Follow the prompts to confirm, then tap <strong>Open</strong> when the download finishes.</li>
 </ol></div></details>
-<details data-search="qrcode barcode scanner"><summary><img src="guide-art/qr-code.webp" width="160" height="160" alt="" loading="lazy"><span>Scan a QR code</span></summary><div class="steps"><ol>
+<details id="guide-qr" data-search="qrcode barcode scanner"><summary><img src="guide-art/qr-code.webp" width="160" height="160" alt="" loading="lazy"><span>Scan a QR code</span></summary><div class="steps"><ol>
 <li>Open the <strong>Camera</strong> app and select the rear camera.</li>
 <li>Point the camera at the QR code so the whole square is visible. Hold still for a moment.</li>
 <li>Tap the link that appears if you trust the source.</li>
@@ -144,9 +178,9 @@
 <footer class="wrap">
 <div class="masthead"><span class="brand">Phone at Your Pace<span>.</span></span><a class="nav" href="#top">Back to top</a></div>
 <div class="accessibility">
-<details>
+<details id="a11y-help">
 <summary>Accessibility and device support</summary>
-<div class="steps"><p>Use the site with a keyboard or enlarge it with your browser’s zoom controls. Guides are written for iPhone. A real call opens FaceTime on a supported Apple device. The practice exercise works in the browser.</p></div>
+<div class="steps"><p>Use the site with a keyboard. Choose Display at the top to change colors or text size. Your browser’s zoom controls also work. Guides are written for iPhone. A real call opens FaceTime on a supported Apple device. The practice exercise works in the browser.</p></div>
 </details>
 </div>
 </footer>
@@ -181,6 +215,25 @@
 </div>
 <p class="profile-status" id="profile-message" role="status" hidden></p>
 <div class="actions"><button class="outline" id="close-profile" type="button">Close</button></div>
+</dialog>
+<dialog id="display-settings" aria-labelledby="display-title">
+<h2 id="display-title">Display settings</h2>
+<fieldset class="theme-options" id="theme-options">
+<legend>Color mode</legend>
+<label><input type="radio" name="color-mode" value="system" checked> Match my device</label>
+<label><input type="radio" name="color-mode" value="light"> Light</label>
+<label><input type="radio" name="color-mode" value="dark"> Dark</label>
+</fieldset>
+<fieldset class="text-options">
+<legend>Text size</legend>
+<p id="text-size-status" role="status"></p>
+<div class="actions">
+<button class="outline" id="text-smaller" type="button">Smaller</button>
+<button class="outline" id="text-larger" type="button">Larger</button>
+<button class="outline" id="text-reset" type="button">Reset text size</button>
+</div>
+</fieldset>
+<div class="actions"><button class="primary" id="close-display" type="button">Done</button></div>
 </dialog>
 </body>
 </html>

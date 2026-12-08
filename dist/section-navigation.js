@@ -2,7 +2,7 @@
   const bar = document.getElementById("section-bar");
   const nav = bar.querySelector(".site-nav");
   const root = document.documentElement;
-  const sections = [...nav.querySelectorAll("a")].map((link) => ({
+  const sections = [...nav.querySelectorAll(".nav")].map((link) => ({
     link,
     target: document.querySelector(link.hash),
   }));

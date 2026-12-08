@@ -68,7 +68,7 @@
   for (const link of document.querySelectorAll('a[href="#guides"]')) {
     link.addEventListener("click", resetSearch);
   }
-  for (const link of document.querySelectorAll(".topic-link")) {
+  for (const link of document.querySelectorAll(".topic-link, .nav-dropdown a")) {
     link.addEventListener("click", () => {
       if (link.hash === window.location.hash) openLinkedGuide();
     });

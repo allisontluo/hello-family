@@ -9,6 +9,8 @@ function browser(script, storage = new Map(), guides = []) {
     return {
       children: [],
       value: "",
+      dataset: {},
+      style: {},
       classList: { toggle() {} },
       events: new Map(),
       setAttribute() {},
@@ -19,6 +21,7 @@ function browser(script, storage = new Map(), guides = []) {
         this.value = children[0]?.value ?? "";
       },
       querySelector() { return this.children[0]; },
+      querySelectorAll() { return this.children; },
       addEventListener(event, listener) { this.events.set(event, listener); },
       dispatch(event) { this.events.get(event)({ preventDefault() {} }); },
     };
@@ -32,7 +35,9 @@ function browser(script, storage = new Map(), guides = []) {
 
   const window = element();
   window.location = { href: "" };
+  window.matchMedia = () => ({ matches: false, addEventListener() {} });
   const document = {
+    documentElement: get("html"),
     getElementById: get,
     querySelector: get,
     querySelectorAll: (selector) => {
@@ -173,4 +178,22 @@ test("a homepage topic opens its guide even when search hid it", () => {
   assert.equal(photos.open, true);
   assert.equal(get("guide-query").value, "");
   assert.equal(focused && scrolled, true);
+});
+
+test("display settings restore the theme and cap and reset text size", () => {
+  const key = "phone-at-your-pace.display.v1";
+  const storage = new Map([[key, JSON.stringify({ theme: "dark", size: 175 })]]);
+  const { get } = browser("display-settings.js", storage);
+  assert.equal(get("html").dataset.theme, "dark");
+  assert.equal(get("html").style.fontSize, "196.875%");
+
+  get("text-larger").dispatch("click");
+  get("text-larger").dispatch("click");
+  assert.equal(get("text-size-status").textContent, "200% of the usual size");
+  assert.equal(browser("display-settings.js", storage).get("html").style.fontSize, "225%");
+
+  get("text-smaller").dispatch("click");
+  assert.equal(get("text-size-status").textContent, "175% of the usual size");
+  get("text-reset").dispatch("click");
+  assert.deepEqual(JSON.parse(storage.get(key)), { theme: "dark", size: 100 });
 });
