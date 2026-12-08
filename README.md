@@ -1,8 +1,8 @@
-# Hello, Family
+# Phone at Your Pace
 
 [Open the website](https://allisontluo.github.io/hello-family/)
 
-Hello, Family helps older adults get comfortable with everyday iPhone tasks. The main tasks are to rehearse a FaceTime call, start a real call with someone you know, and find instructions for an everyday task such as sending a family photo or joining Wi-Fi.
+Phone at Your Pace helps older adults get comfortable with everyday iPhone tasks. The main tasks are to rehearse a FaceTime call, start a real call with someone you know, and find instructions for an everyday task such as sending a family photo or joining Wi-Fi.
 
 ## Run and test
 
@@ -27,7 +27,7 @@ This classroom prototype uses static HTML, CSS and browser JavaScript so GitHub 
 
 ## Design and verification
 
-The interface uses Atkinson Hyperlegible Next, large tap targets, visible focus, and a high-contrast navy, sky blue, and golden yellow palette. The lesson shows one step at a time, with a written step count and a back button. The sign-in demo uses preset labels so people can try it without an email address. The real call and written guides are available as a guest. The layout uses no required animation, and the static files weigh about 295 KB against a 1 MB project target. The English font subset is bundled locally with its SIL Open Font License in `dist/fonts/`. The hero and each guide use AI-generated cartoon illustrations. Guide art is decorative because the visible titles identify each task.
+The interface uses Atkinson Hyperlegible Next, large tap targets, visible focus, and a high-contrast slate palette with muted blue accents. The lesson shows one step at a time, with a written step count and a back button. The sign-in demo uses preset labels so people can try it without an email address. The real call and written guides are available as a guest. The layout uses no required animation, and the static files weigh about 295 KB against a 1 MB project target. The English font subset is bundled locally with its SIL Open Font License in `dist/fonts/`. The hero and each guide use AI-generated cartoon illustrations. Guide art is decorative because the visible titles identify each task.
 
 Automated tests cover guest completion and restart, profile persistence and sign-out, damaged or blocked storage, call-address validation, and guide search and reset. Browser checks exercised keyboard activation, focus on the next lesson heading, reload recovery, sign-out, return to the saved step, and layouts at 360, 768, and 1280 px. A local axe scan found zero automated violations across ten checked states, including the lesson, both dialogs, and expanded guides. A participant usability study, peer review, full screen reader walkthrough, and device-to-device call are outstanding.
 
