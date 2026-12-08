@@ -32,3 +32,17 @@ The interface uses Atkinson Hyperlegible Next, large tap targets, visible focus,
 Automated tests cover guest completion and restart, profile persistence and sign-out, damaged or blocked storage, call-address validation, and guide search and reset. Browser checks exercised keyboard activation, focus on the next lesson heading, reload recovery, sign-out, return to the saved step, and layouts at 360, 768, and 1280 px. A local axe scan found zero automated violations across ten checked states, including the lesson, both dialogs, and expanded guides. A participant usability study, peer review, full screen reader walkthrough, and device-to-device call are outstanding.
 
 Codex read the assignment reference and helped implement and test this revision. Project decisions and future participant findings should be reviewed and recorded by the student.
+
+## Hosted accounts and saved guides
+
+The real account feature uses Supabase Auth for email verification, password hashing, persistent sessions and password reset. Signing in unlocks saving and removing guides from an account-specific list. Written guides, FaceTime, and the browser-only practice demo are available without an email address. A shared device user should sign out when finished.
+
+Before enabling accounts on GitHub Pages:
+
+1. Create or select a Supabase project for Phone at Your Pace. Run `supabase/saved-guides.sql` once. This table uses row-level policies for the signed-in account.
+2. Enable email/password sign-in and email confirmation, and set the minimum password length to 12. Set the Site URL to `https://allisontluo.github.io/hello-family/`, and allow that URL plus `https://allisontluo.github.io/hello-family/?account=recover` as redirects.
+3. Set up and test an email sender for verification and recovery. Supabase's default testing sender only sends to authorized team addresses.
+4. Fill in the project URL and publishable key in `dist/account-config.js`. The browser needs only the publishable key. Keep database passwords, service-role keys and email credentials out of the repository.
+5. Use test accounts to verify confirmation, sign-in after reload, adding and removing saved guides, isolation between two accounts, sign-out on a shared device, and password recovery. Open confirmation and reset links in the same browser that started the request because this site uses PKCE.
+
+The account UI stays hidden while the project configuration is empty. The browser does not store raw passwords. Supabase sessions and saved guides are separate from the explicitly labeled local practice demo.

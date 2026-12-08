@@ -235,3 +235,12 @@ select { font: inherit; }
   .site-nav .nav[aria-current="location"] { border-bottom-color: LinkText; }
   .topic-link { border-color: LinkText; text-decoration: underline; }
 }
+
+.account-action, .save-guide { margin-top: .7rem; }
+#account-dialog h3 { margin-block: .8rem .3rem; }
+#account-password-help, #account-status, #account-error { margin-top: .55rem; }
+#account-status:empty, #account-error:empty { margin-top: 0; }
+#account-error { color: var(--error); font-weight: 650; }
+#saved-guide-list { margin: .4rem 0 0; padding-inline-start: 1.25rem; }
+#saved-guide-list a { display: inline-block; padding-block: .45rem; }
+.save-guide-status:empty { margin: 0; }

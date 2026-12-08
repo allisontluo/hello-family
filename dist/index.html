@@ -5,13 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Start a FaceTime call and learn everyday iPhone tasks with clear, step-by-step guides.">
 <title>Phone at Your Pace · iPhone Help</title>
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
 <script src="display-settings.js" defer></script>
 <script src="site.js" defer></script>
 <script src="practice.js" defer></script>
-<script src="guide-search.js?v=3" defer></script>
+<script src="guide-search.js?v=4" defer></script>
 <script src="section-navigation.js?v=2" defer></script>
 <script src="nav-menus.js" defer></script>
+<script type="module" src="account.js"></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -19,6 +20,7 @@
 <div class="wrap masthead">
 <div class="brand-group">
 <a class="brand" href="#top">Phone at Your Pace<span>.</span></a>
+<button class="display-trigger outline" id="open-account" type="button" aria-haspopup="dialog" hidden>Sign in</button>
 <button class="display-trigger outline" id="open-display" type="button" aria-haspopup="dialog" hidden>Display</button>
 </div>
 <nav class="site-nav" aria-label="Main navigation">
@@ -161,12 +163,12 @@
 </ol>
 <p><a href="https://consumer.ftc.gov/articles/how-avoid-scam">Read more from the FTC</a><a href="https://reportfraud.ftc.gov/">Report a scam in the U.S.</a></p>
 </div></details>
-<a class="guide-link" href="#face-help" data-search="facetime face time video call family setup"><img src="guide-art/video-call.webp" width="160" height="160" alt="" loading="lazy"><span>Make a FaceTime call</span></a>
+<a class="guide-link" id="guide-facetime" href="#face-help" data-search="facetime face time video call family setup"><img src="guide-art/video-call.webp" width="160" height="160" alt="" loading="lazy"><span>Make a FaceTime call</span></a>
 </div>
 </section>
 <section class="help" id="face-help" aria-labelledby="face-help-title">
 <div class="wrap help-grid">
-<h2 id="face-help-title">How to use FaceTime</h2>
+<div><h2 id="face-help-title">How to use FaceTime</h2><div id="save-facetime-slot"></div></div>
 <div><ol>
 <li>On your iPhone or iPad, make sure you’re online and FaceTime is turned on in <strong>Settings</strong>, under <strong>Apps</strong>, then <strong>FaceTime</strong>.</li>
 <li>Open the <strong>FaceTime</strong> app and tap <strong>New Call</strong> or <strong>New FaceTime</strong>, depending on your iOS version.</li>
@@ -234,6 +236,33 @@
 </div>
 </fieldset>
 <div class="actions"><button class="primary" id="close-display" type="button">Done</button></div>
+</dialog>
+<dialog id="account-dialog" aria-labelledby="account-title">
+<h2 id="account-title">Your account</h2>
+<p id="account-intro">Sign in to save guides for later. On a shared device, sign out when you finish.</p>
+<form id="account-form">
+<div id="account-email-field"><label for="account-email">Email address</label>
+<input id="account-email" type="email" name="email" autocomplete="username" required></div>
+<div id="account-password-field"><label for="account-password">Password</label>
+<input id="account-password" type="password" name="password" autocomplete="current-password" required>
+<p id="account-password-help" hidden>Use at least 12 characters. You can paste a password or use a password manager.</p></div>
+<button class="primary account-action" id="account-submit" type="submit">Sign in</button>
+</form>
+<div class="actions" id="account-options">
+<button class="outline" id="account-create" type="button">Create account</button>
+<button class="outline" id="account-recover" type="button">Forgot password?</button>
+<button class="outline" id="account-back" type="button" hidden>Back to sign in</button>
+</div>
+<div id="saved-account" hidden>
+<p id="account-identity"></p>
+<h3>Saved guides</h3>
+<p id="account-empty"></p>
+<ul id="saved-guide-list"></ul>
+<button class="outline account-action" id="account-sign-out" type="button">Sign out</button>
+</div>
+<p id="account-status" role="status"></p>
+<p id="account-error" role="alert"></p>
+<div class="actions"><button class="outline" id="close-account" type="button">Close</button></div>
 </dialog>
 </body>
 </html>

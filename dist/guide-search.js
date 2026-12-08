@@ -73,6 +73,9 @@
       if (link.hash === window.location.hash) openLinkedGuide();
     });
   }
+  document.getElementById("saved-guide-list")?.addEventListener("click", (event) => {
+    if (event.target.closest(".saved-guide-link")?.hash === window.location.hash) openLinkedGuide();
+  });
   window.addEventListener("hashchange", openLinkedGuide);
   showMatches();
   form.hidden = false;
