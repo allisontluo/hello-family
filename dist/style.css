@@ -98,6 +98,10 @@ h2 { font-size: clamp(2rem, 4vw, 3.25rem); }
 .primary, .outline { display: inline-block; cursor: pointer; border: 2px solid transparent; border-radius: .4rem; min-height: 3rem; max-width: 100%; padding: .55rem 1rem; font-weight: 750; }
 .primary { background: var(--action); color: var(--action-ink); }
 .primary:hover { background: var(--action-hover); }
+.end-call { background: #a12831; color: #fff9fa; }
+.end-call:hover { background: #861e26; }
+[data-theme="dark"] .end-call { background: #e77e88; color: #241417; }
+[data-theme="dark"] .end-call:hover { background: #f2939c; }
 .outline { background: transparent; border-color: currentColor; color: var(--ink); }
 .outline:hover { background: var(--selected); }
 .secondary { display: block; width: fit-content; margin-top: .65rem; padding-block: .45rem; }
