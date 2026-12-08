@@ -19,6 +19,7 @@
       title: "End the call",
       instruction: "If the call controls have disappeared, tap the screen. Then tap the red End button.",
       action: "End practice call",
+      endsCall: true,
     },
   ];
   const complete = steps.length;
@@ -89,6 +90,7 @@
       ? "When you’re ready, use Start a FaceTime call at the top of this page to call someone you know."
       : steps[step].instruction;
     next.textContent = finished ? "Practice again" : steps[step].action;
+    next.classList.toggle("end-call", steps[step]?.endsCall === true);
     back.hidden = step === 0;
     byId("practice-save").textContent = progressMessage();
   }
