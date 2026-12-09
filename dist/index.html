@@ -5,20 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Start a FaceTime call and learn everyday iPhone tasks with clear, step-by-step guides.">
 <title>Phone at Your Pace · iPhone Help</title>
-<link rel="stylesheet" href="style.css?v=readable-guides">
+<link rel="stylesheet" href="style.css?v=account-progress">
 <script src="display-settings.js" defer></script>
 <script src="site.js?v=phone-format-2" defer></script>
-<script src="practice.js?v=practice-screen" defer></script>
-<script src="guide-search.js?v=scroll-panel" defer></script>
+<script src="practice.js?v=account-progress" defer></script>
+<script src="guide-search.js?v=account-progress" defer></script>
 <script src="section-navigation.js?v=2" defer></script>
 <script src="nav-menus.js" defer></script>
+<script type="module" src="account.js?v=progress"></script>
 </head>
-<body id="top">
+<body id="top" data-account-locked>
 <a class="skip" href="#main">Skip to content</a>
 <header class="section-bar" id="section-bar">
 <div class="wrap masthead">
 <div class="brand-group">
 <a class="brand" href="#top">Phone at Your Pace<span>.</span></a>
+<button class="display-trigger outline" id="open-account" type="button" aria-haspopup="dialog" hidden>My progress</button>
 <button class="display-trigger outline" id="open-display" type="button" aria-haspopup="dialog" hidden>Display</button>
 </div>
 <nav class="site-nav" aria-label="Main navigation">
@@ -34,7 +36,6 @@
 <a class="nav" href="#practice">Practice</a>
 <ul class="nav-dropdown" id="practice-links" hidden>
 <li><a href="#practice-step">Practice lesson</a></li>
-<li><a href="#open-profile">Demo sign-in</a></li>
 </ul>
 </div>
 <div class="nav-group">
@@ -67,6 +68,30 @@
 </form>
 </header>
 <main id="main" tabindex="-1">
+<section class="wrap account-start" id="account-start" aria-labelledby="account-title">
+<h1 id="account-title" tabindex="-1">Sign in to Phone at Your Pace</h1>
+<p id="account-intro">Pick up where you left off and keep track of the guides you finish.</p>
+<p id="account-loading" role="status">Checking for a saved sign-in…</p>
+<form id="account-form" hidden>
+<div id="account-email-field"><label for="account-email">Email address</label>
+<input id="account-email" type="email" name="email" autocomplete="username" required></div>
+<div id="account-password-field"><label for="account-password">Password</label>
+<input id="account-password" type="password" name="password" autocomplete="current-password" required>
+<p id="account-password-help" class="account-note" hidden>Use at least 12 characters. You can paste a password or use a password manager.</p></div>
+<button class="primary account-action" id="account-submit" type="submit">Sign in</button>
+</form>
+<div class="actions" id="account-options" hidden>
+<button class="outline" id="account-google" type="button" hidden>Continue with Google</button>
+<button class="outline" id="account-create" type="button">Create account</button>
+<button class="outline" id="account-recover" type="button">Forgot password?</button>
+<button class="outline" id="account-back" type="button" hidden>Back to sign in</button>
+</div>
+<p id="account-status" role="status"></p>
+<p id="account-error" role="alert"></p>
+<button class="outline account-action" id="account-retry" type="button" hidden>Try again</button>
+<noscript>Turn on JavaScript in your browser to sign in.</noscript>
+</section>
+
 <section class="wrap home" id="home" aria-labelledby="home-title">
 <h1 id="home-title">What would you like to learn?</h1>
 <p>Step-by-step help with your iPhone.</p>
@@ -177,12 +202,12 @@
 <p><a href="https://consumer.ftc.gov/articles/how-avoid-scam">Read more from the FTC</a><a href="https://reportfraud.ftc.gov/">Report a scam in the U.S.</a></p>
 <figure class="guide-example"><div class="example-screen" aria-hidden="true"><strong>Unknown sender</strong><span>Your account will close today.</span><strong class="example-target">“Send us your sign-in code now.”</strong></div><figcaption><strong>Example screen.</strong> Urgency and a request for a sign-in code are warning signs.</figcaption></figure>
 </div></details>
-<a class="guide-link" href="#face-help" data-search="facetime face time video call family setup"><img src="guide-art/video-call.webp" width="160" height="160" alt="" loading="lazy"><span>Make a FaceTime call</span></a>
+<a class="guide-link" id="guide-facetime" href="#face-help" data-search="facetime face time video call family setup"><img src="guide-art/video-call.webp" width="160" height="160" alt="" loading="lazy"><span>Make a FaceTime call</span></a>
 </div>
 </section>
 <section class="help" id="face-help" aria-labelledby="face-help-title">
 <div class="wrap help-grid">
-<h2 id="face-help-title">How to use FaceTime</h2>
+<div><h2 id="face-help-title">How to use FaceTime</h2><div id="save-facetime-slot"></div></div>
 <div><ol>
 <li>On your iPhone or iPad, make sure you’re online and FaceTime is turned on in <strong>Settings</strong>, under <strong>Apps</strong>, then <strong>FaceTime</strong>.</li>
 <li>Open the <strong>FaceTime</strong> app and tap <strong>New Call</strong> or <strong>New FaceTime</strong>, depending on your iOS version.</li>
@@ -251,6 +276,25 @@
 </div>
 </fieldset>
 <div class="actions"><button class="primary" id="close-display" type="button">Done</button></div>
+</dialog>
+<dialog id="account-dialog" aria-labelledby="progress-title">
+<h2 id="progress-title">My progress</h2>
+<p id="account-identity"></p>
+<h3>FaceTime practice</h3>
+<p id="progress-practice"></p>
+<a class="secondary" id="resume-practice" href="#practice">Open practice</a>
+<h3>Guides you’ve finished</h3>
+<p id="progress-guides-status" role="status"></p>
+<ul class="account-guide-list" id="finished-guide-list"></ul>
+<h3>Saved guides</h3>
+<p id="account-empty"></p>
+<ul class="account-guide-list" id="saved-guide-list"></ul>
+<p id="sign-out-error" role="alert"></p>
+<div class="actions">
+<button class="primary" id="close-account" type="button">Done</button>
+<button class="outline" id="account-sign-out" type="button">Sign out</button>
+</div>
+<p class="account-note">On a shared device, sign out when you finish.</p>
 </dialog>
 </body>
 </html>

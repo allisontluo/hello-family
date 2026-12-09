@@ -271,3 +271,19 @@ select { font: inherit; }
 .practice-video p { margin-top: .45rem; }
 .practice-video button[aria-pressed="true"] { background: var(--selected); }
 .practice-video .actions { margin-top: .55rem; }
+.account-action, .save-guide { margin-top: .7rem; }
+#account-dialog h3 { margin-block: .8rem .3rem; }
+#account-password-help, #account-status, #account-error { margin-top: .55rem; }
+#account-status:empty, #account-error:empty { margin-top: 0; }
+#account-error { color: var(--error); font-weight: 650; }
+.account-guide-list { margin: .4rem 0 0; padding-inline-start: 1.25rem; }
+.account-guide-list a { display: inline-block; padding-block: .45rem; }
+.save-guide-status:empty { margin: 0; }
+
+.account-start { max-width: 36rem; padding-block: clamp(2rem, 6vw, 4rem); }
+.account-start h1 { font-size: clamp(2.1rem, 4.6vw, 3.2rem); }
+.account-note, #account-intro, #account-loading { margin-top: .7rem; color: var(--muted); }
+#sign-out-error { color: var(--error); font-weight: 650; }
+.guide-progress { margin-top: .7rem; }
+#open-profile { display: none; }
+body[data-account-locked] :is(.site-nav, .guide-search, #main > :not(#account-start), footer) { display: none; }
