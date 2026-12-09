@@ -5,13 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Start a FaceTime call and learn everyday iPhone tasks with clear, step-by-step guides.">
 <title>Phone at Your Pace · iPhone Help</title>
-<link rel="stylesheet" href="style.css?v=readable-guides">
+<link rel="stylesheet" href="style.css?v=reminders">
 <script src="display-settings.js" defer></script>
 <script src="site.js?v=phone-format-2" defer></script>
 <script src="practice.js?v=practice-screen" defer></script>
 <script src="guide-search.js?v=scroll-panel" defer></script>
 <script src="section-navigation.js?v=2" defer></script>
 <script src="nav-menus.js" defer></script>
+<script src="reminders.js" defer></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -49,6 +50,7 @@
 <li><a href="#guide-scams">Spotting scams</a></li>
 </ul>
 </div>
+<a class="nav" href="#reminders">Reminders</a>
 <div class="nav-group">
 <a class="nav" href="#face-help" aria-label="FaceTime help">Help</a>
 <ul class="nav-dropdown" id="help-links" hidden>
@@ -178,6 +180,39 @@
 <figure class="guide-example"><div class="example-screen" aria-hidden="true"><strong>Unknown sender</strong><span>Your account will close today.</span><strong class="example-target">“Send us your sign-in code now.”</strong></div><figcaption><strong>Example screen.</strong> Urgency and a request for a sign-in code are warning signs.</figcaption></figure>
 </div></details>
 <a class="guide-link" href="#face-help" data-search="facetime face time video call family setup"><img src="guide-art/video-call.webp" width="160" height="160" alt="" loading="lazy"><span>Make a FaceTime call</span></a>
+</div>
+</section>
+<section class="wrap reminders" id="reminders" aria-labelledby="reminders-title">
+<div class="reminders-intro">
+<h2 id="reminders-title">Medication reminders</h2>
+<p>Choose a time for a daily reminder. This browser saves the times you choose on this device.</p>
+<details>
+<summary>Set up reminders on an iPhone</summary>
+<div class="steps">
+<ol>
+<li>Open <strong>Health</strong> and find <strong>Medications</strong>.</li>
+<li>Tap <strong>Add a Medication</strong> and follow the prompts to set your schedule.</li>
+<li>In <strong>Medications</strong>, open <strong>Options</strong> and turn on <strong>Dose Reminders</strong>.</li>
+</ol>
+<a href="https://support.apple.com/guide/iphone/iph811670c81/ios">Apple’s medication reminder instructions</a>
+</div>
+</details>
+</div>
+<div class="reminders-panel">
+<form id="reminder-form">
+<label for="reminder-time">Daily reminder time</label>
+<input id="reminder-time" type="time" required>
+<button class="primary" type="submit">Add reminder</button>
+</form>
+<p id="reminder-status" role="status"></p>
+<ul id="reminder-list" aria-label="Daily reminders"></ul>
+<h3>Notifications</h3>
+<p id="notification-help">Website alerts work while this page is open. For alerts when it’s closed, download a calendar reminder, add it to your calendar, and check that it has an alert.</p>
+<div class="actions">
+<button class="outline" id="enable-reminder-notifications" type="button" hidden>Turn on notifications</button>
+<button class="outline" id="test-reminder" type="button">Test notification</button>
+</div>
+<p id="notification-status" role="status"></p>
 </div>
 </section>
 <section class="help" id="face-help" aria-labelledby="face-help-title">

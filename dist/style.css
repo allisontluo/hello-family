@@ -271,3 +271,24 @@ select { font: inherit; }
 .practice-video p { margin-top: .45rem; }
 .practice-video button[aria-pressed="true"] { background: var(--selected); }
 .practice-video .actions { margin-top: .55rem; }
+
+.reminders {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 1rem 2rem;
+  padding-block: clamp(2.4rem, 5vw, 4.25rem);
+}
+.reminders-intro h2 + p { margin-block: .65rem 1rem; }
+.reminders-intro details, .reminders-panel { border: 1px solid var(--field); background: var(--surface); border-radius: .45rem; }
+.reminders-panel { padding: clamp(1rem, 3vw, 1.45rem); }
+#reminder-form label { margin-top: 0; }
+#reminder-form input { width: min(100%, 13rem); display: block; margin-bottom: .65rem; }
+#reminder-list { padding: 0; margin: .8rem 0 0; list-style: none; }
+#reminder-list:empty { margin: 0; }
+#reminder-list li { padding: .65rem 0; border-bottom: 1px solid var(--field); }
+#reminder-list .actions { margin-top: .35rem; }
+#reminder-status:not(:empty), #notification-status:not(:empty) { margin-top: .7rem; font-weight: 700; }
+.reminders-panel h3 { margin: .9rem 0 .25rem; font-size: 1.24rem; }
+@media (max-width: 47rem) {
+  .reminders { grid-template-columns: minmax(0, 1fr); }
+}
