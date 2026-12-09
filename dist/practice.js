@@ -17,7 +17,7 @@
     },
     {
       title: "End the call",
-      instruction: "If the call controls have disappeared, tap the screen. Then tap the red End button.",
+      instruction: "Alex has answered. Try the mute and camera buttons, then tap the red End button.",
       action: "End practice call",
       endsCall: true,
     },
@@ -33,6 +33,28 @@
   const next = byId("practice-next");
   const back = byId("practice-back");
   const indicators = document.querySelectorAll(".progress-track span");
+
+  const practiceVideo = byId("practice-video");
+  const mic = byId("practice-mic");
+  const camera = byId("practice-camera");
+  let muted = false;
+  let cameraOff = false;
+
+  function showVideoControls() {
+    mic.setAttribute("aria-pressed", String(muted));
+    camera.setAttribute("aria-pressed", String(cameraOff));
+    byId("practice-device-state").textContent =
+      `Practice microphone ${muted ? "muted" : "on"}. Practice camera ${cameraOff ? "off" : "on"}.`;
+  }
+
+  mic.addEventListener("click", () => {
+    muted = !muted;
+    showVideoControls();
+  });
+  camera.addEventListener("click", () => {
+    cameraOff = !cameraOff;
+    showVideoControls();
+  });
 
   let guestStep = 0;
   let canSave = true;
@@ -91,6 +113,12 @@
       : steps[step].instruction;
     next.textContent = finished ? "Practice again" : steps[step].action;
     next.classList.toggle("end-call", steps[step]?.endsCall === true);
+    practiceVideo.hidden = steps[step]?.endsCall !== true;
+    if (practiceVideo.hidden) {
+      muted = false;
+      cameraOff = false;
+    }
+    showVideoControls();
     back.hidden = step === 0;
     byId("practice-save").textContent = progressMessage();
   }

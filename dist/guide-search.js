@@ -3,6 +3,7 @@
   const query = document.getElementById("guide-query");
   const heading = document.getElementById("guides-title");
   const results = document.getElementById("guide-results");
+  const guideList = document.querySelector(".guide-list");
   const clear = document.getElementById("clear-guide-search");
   const filler = new Set(["a", "an", "can", "do", "how", "i", "my", "the", "to", "you"]);
   const guides = [...document.querySelectorAll(".guide-list [data-search]")].map((guide) => ({
@@ -25,6 +26,7 @@
       if (found) matches += 1;
     }
 
+    if (guideList) guideList.scrollTop = 0;
     clear.hidden = !words.length;
     if (!words.length) {
       results.textContent = "";

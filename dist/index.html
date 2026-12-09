@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Start a FaceTime call and learn everyday iPhone tasks with clear, step-by-step guides.">
 <title>Phone at Your Pace · iPhone Help</title>
-<link rel="stylesheet" href="style.css?v=call-format">
+<link rel="stylesheet" href="style.css?v=readable-guides">
 <script src="display-settings.js" defer></script>
 <script src="site.js?v=phone-format-2" defer></script>
-<script src="practice.js?v=end-call" defer></script>
-<script src="guide-search.js?v=3" defer></script>
+<script src="practice.js?v=practice-screen" defer></script>
+<script src="guide-search.js?v=scroll-panel" defer></script>
 <script src="section-navigation.js?v=2" defer></script>
 <script src="nav-menus.js" defer></script>
 </head>
@@ -94,7 +94,7 @@
 <div class="wrap practice-grid">
 <div class="practice-intro">
 <h2 id="practice-title">Try a practice call</h2>
-<p>Try starting and ending a video call with Alex, a sample contact.</p>
+<p>Try a pretend video call with Alex. Your camera and microphone stay off.</p>
 <button class="profile-trigger outline" id="open-profile" type="button" aria-haspopup="dialog" hidden>Demo sign-in</button>
 </div>
 <div class="practice-panel" id="practice-panel" hidden>
@@ -102,6 +102,15 @@
 <div class="progress-track" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
 <h3 id="practice-step" tabindex="-1" aria-describedby="practice-progress practice-instruction"></h3>
 <p id="practice-instruction"></p>
+<div class="practice-video" id="practice-video" hidden>
+<img src="guide-art/alex.webp" width="800" height="600" alt="Cartoon of Alex smiling and waving on the practice call." loading="lazy">
+<p><strong>Alex</strong> · Practice call</p>
+<div class="actions">
+<button type="button" class="outline" id="practice-mic" aria-pressed="false">Mute microphone</button>
+<button type="button" class="outline" id="practice-camera" aria-pressed="false">Turn camera off</button>
+</div>
+<p id="practice-device-state" role="status">Practice microphone and camera are on.</p>
+</div>
 <div class="actions">
 <button class="primary" id="practice-next" type="button"></button>
 <button class="outline" id="practice-back" type="button">Previous step</button>
@@ -113,45 +122,51 @@
 <section class="wrap guides" id="guides" aria-labelledby="guides-title">
 <div class="guides-intro">
 <h2 id="guides-title" tabindex="-1">Everyday iPhone guides</h2>
-<p>Choose a guide to see the steps.</p>
+<p>Open a guide and scroll inside the list to read its steps.</p>
 <p id="guide-results" role="status"></p>
 <button class="outline" id="clear-guide-search" type="button" hidden>Show all guides</button>
 </div>
-<div class="guide-list">
+<div class="guide-list" role="region" aria-label="Scrollable iPhone guides" tabindex="0">
 <details id="guide-photos" data-search="pictures images share texting"><summary><img src="guide-art/photos.webp" width="160" height="160" alt="" loading="lazy"><span>Send a photo to family</span></summary><div class="steps"><ol>
 <li>Open <strong>Photos</strong> and tap the photo you want to send.</li>
 <li>Tap <strong>Share</strong>, the square with an arrow pointing up.</li>
 <li>Tap <strong>Messages</strong> and enter your family member’s name or number in the <strong>To</strong> field.</li>
 <li>Tap the <strong>Send</strong> button next to the photo.</li>
-</ol></div></details>
+</ol><figure class="guide-example"><div class="example-screen" aria-hidden="true"><strong>Share a photo</strong><img src="guide-art/photos.webp" width="160" height="160" alt="" loading="lazy"><strong class="example-target">↑ Share</strong><span>Messages</span></div><figcaption><strong>Example screen.</strong> Look for Share below the photo, then choose Messages.</figcaption></figure>
+</div></details>
 <details id="guide-wifi" data-search="wifi wireless internet network hotspot"><summary><img src="guide-art/wifi.webp" width="160" height="160" alt="" loading="lazy"><span>Connect to Wi-Fi</span></summary><div class="steps"><ol>
 <li>Open <strong>Settings</strong> and tap <strong>Wi-Fi</strong>.</li>
 <li>Turn on <strong>Wi-Fi</strong>, then tap the name of your network.</li>
 <li>Enter the Wi-Fi password if asked and tap <strong>Join</strong>.</li>
 <li>Look for a checkmark beside the network name. That means you’re connected.</li>
-</ol></div></details>
+</ol><figure class="guide-example"><div class="example-screen" aria-hidden="true"><strong>Wi-Fi settings</strong><span>Wi-Fi is on</span><strong class="example-target">✓ Home Wi-Fi</strong><span>Other networks</span></div><figcaption><strong>Example screen.</strong> A checkmark shows which network you joined.</figcaption></figure>
+</div></details>
 <details id="guide-maps" data-search="navigation gps driving walking route"><summary><img src="guide-art/maps.webp" width="160" height="160" alt="" loading="lazy"><span>Get directions with Google Maps</span></summary><div class="steps"><ol>
 <li>Open <strong>Google Maps</strong>. If asked, allow it to use your location while you use the app.</li>
 <li>Tap the search box and enter a place or an address.</li>
 <li>Tap the place you want, then tap <strong>Directions</strong>.</li>
 <li>Choose how you’ll travel. Tap <strong>Start</strong> to begin navigation.</li>
-</ol><a href="https://support.google.com/maps/answer/3273406?co=GENIE.Platform%3DiOS">Google Maps navigation help</a></div></details>
+</ol><a href="https://support.google.com/maps/answer/3273406?co=GENIE.Platform%3DiOS">Google Maps navigation help</a><figure class="guide-example"><div class="example-screen" aria-hidden="true"><strong>Library</strong><img src="guide-art/maps.webp" width="160" height="160" alt="" loading="lazy"><strong class="example-target">Directions</strong><span>Start</span></div><figcaption><strong>Example screen.</strong> Choose Directions, then Start to begin your route.</figcaption></figure>
+</div></details>
 <details id="guide-text" data-search="font size increase enlarge letters zoom"><summary><img src="guide-art/text-size.webp" width="160" height="160" alt="" loading="lazy"><span>Make text bigger</span></summary><div class="steps"><ol>
 <li>Open <strong>Settings</strong> and tap <strong>Display &amp; Brightness</strong>.</li>
 <li>Tap <strong>Text Size</strong>.</li>
 <li>Move the slider to the right until the example text is easy to read.</li>
-</ol><p>For more sizes, go to <strong>Settings</strong>, then <strong>Accessibility</strong>, then <strong>Display &amp; Text Size</strong>. Choose <strong>Larger Text</strong> and turn on <strong>Larger Accessibility Sizes</strong>.</p></div></details>
+</ol><p>For more sizes, go to <strong>Settings</strong>, then <strong>Accessibility</strong>, then <strong>Display &amp; Text Size</strong>. Choose <strong>Larger Text</strong> and turn on <strong>Larger Accessibility Sizes</strong>.</p><figure class="guide-example"><div class="example-screen" aria-hidden="true"><strong>Text Size</strong><span>A <strong>A</strong></span><span class="example-slider"></span></div><figcaption><strong>Example screen.</strong> Move the slider to the right to make the letters bigger.</figcaption></figure>
+</div></details>
 <details id="guide-download" data-search="install apps applications"><summary><img src="guide-art/download.webp" width="160" height="160" alt="" loading="lazy"><span>Download an app</span></summary><div class="steps"><ol>
 <li>Open the <strong>App Store</strong>.</li>
 <li>Tap <strong>Search</strong> and type the app’s name.</li>
 <li>Tap <strong>Get</strong> or review the price before buying.</li>
 <li>Follow the prompts to confirm, then tap <strong>Open</strong> when the download finishes.</li>
-</ol></div></details>
+</ol><figure class="guide-example"><div class="example-screen" aria-hidden="true"><strong>App Store</strong><span>Search · Weather</span><strong class="example-target">Get</strong></div><figcaption><strong>Example screen.</strong> Get is the download button for a free app.</figcaption></figure>
+</div></details>
 <details id="guide-qr" data-search="qrcode barcode scanner"><summary><img src="guide-art/qr-code.webp" width="160" height="160" alt="" loading="lazy"><span>Scan a QR code</span></summary><div class="steps"><ol>
 <li>Open the <strong>Camera</strong> app and select the rear camera.</li>
 <li>Point the camera at the QR code so the whole square is visible. Hold still for a moment.</li>
 <li>Tap the link that appears if you trust the source.</li>
-</ol></div></details>
+</ol><figure class="guide-example"><div class="example-screen" aria-hidden="true"><strong>Camera</strong><img src="guide-art/qr-code.webp" width="160" height="160" alt="" loading="lazy"><strong class="example-target">Open link</strong></div><figcaption><strong>Example screen.</strong> Keep the whole code in view and look for the link.</figcaption></figure>
+</div></details>
 <details id="guide-scams" data-search="fraud phishing fake suspicious messages grandparent scam scammer"><summary><img src="guide-art/scams.webp" width="160" height="160" alt="" loading="lazy"><span>Spotting scams</span></summary><div class="steps">
 <ol>
 <li><strong>Pause if someone rushes you.</strong> Scammers may say you owe money, won a prize, or that a relative needs help.</li>
@@ -160,6 +175,7 @@
 <li><strong>Get help.</strong> If you already sent money, contact your bank or payment service right away.</li>
 </ol>
 <p><a href="https://consumer.ftc.gov/articles/how-avoid-scam">Read more from the FTC</a><a href="https://reportfraud.ftc.gov/">Report a scam in the U.S.</a></p>
+<figure class="guide-example"><div class="example-screen" aria-hidden="true"><strong>Unknown sender</strong><span>Your account will close today.</span><strong class="example-target">“Send us your sign-in code now.”</strong></div><figcaption><strong>Example screen.</strong> Urgency and a request for a sign-in code are warning signs.</figcaption></figure>
 </div></details>
 <a class="guide-link" href="#face-help" data-search="facetime face time video call family setup"><img src="guide-art/video-call.webp" width="160" height="160" alt="" loading="lazy"><span>Make a FaceTime call</span></a>
 </div>

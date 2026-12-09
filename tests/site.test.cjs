@@ -205,3 +205,18 @@ test("display settings restore the theme and cap and reset text size", () => {
   get("text-reset").dispatch("click");
   assert.deepEqual(JSON.parse(storage.get(key)), { theme: "dark", size: 100 });
 });
+
+test("practice video controls update and reset without opening FaceTime", () => {
+  const { get, window } = browser("practice.js");
+  const next = get("practice-next");
+  for (let step = 0; step < 3; step++) next.dispatch("click");
+  assert.equal(get("practice-video").hidden, false);
+  get("practice-mic").dispatch("click");
+  get("practice-camera").dispatch("click");
+  assert.match(get("practice-device-state").textContent, /microphone muted.*camera off/i);
+  next.dispatch("click");
+  assert.equal(get("practice-video").hidden, true);
+  get("practice-back").dispatch("click");
+  assert.match(get("practice-device-state").textContent, /microphone on.*camera on/i);
+  assert.equal(window.location.href, "");
+});
