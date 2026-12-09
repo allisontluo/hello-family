@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Start a FaceTime call and learn everyday iPhone tasks with clear, step-by-step guides.">
 <title>Phone at Your Pace · iPhone Help</title>
-<link rel="stylesheet" href="style.css?v=reminders">
+<link rel="stylesheet" href="style.css?v=guide-titles">
 <script src="display-settings.js" defer></script>
 <script src="site.js?v=phone-format-2" defer></script>
 <script src="practice.js?v=practice-screen" defer></script>
-<script src="guide-search.js?v=scroll-panel" defer></script>
+<script src="guide-search.js?v=guide-titles" defer></script>
 <script src="section-navigation.js?v=2" defer></script>
 <script src="nav-menus.js" defer></script>
 <script src="reminders.js" defer></script>
@@ -124,10 +124,22 @@
 <section class="wrap guides" id="guides" aria-labelledby="guides-title">
 <div class="guides-intro">
 <h2 id="guides-title" tabindex="-1">Everyday iPhone guides</h2>
-<p>Open a guide and scroll inside the list to read its steps.</p>
+<p>Choose a title, then scroll through its steps.</p>
 <p id="guide-results" role="status"></p>
 <button class="outline" id="clear-guide-search" type="button" hidden>Show all guides</button>
 </div>
+<nav class="guide-titles" aria-label="Guide titles">
+<ul>
+<li><a href="#guide-photos">Send a photo to family</a></li>
+<li><a href="#guide-wifi">Connect to Wi-Fi</a></li>
+<li><a href="#guide-maps">Get directions with Google Maps</a></li>
+<li><a href="#guide-text">Make text bigger</a></li>
+<li><a href="#guide-download">Download an app</a></li>
+<li><a href="#guide-qr">Scan a QR code</a></li>
+<li><a href="#guide-scams">Spotting scams</a></li>
+<li><a href="#face-help">Make a FaceTime call</a></li>
+</ul>
+</nav>
 <div class="guide-list" role="region" aria-label="Scrollable iPhone guides" tabindex="0">
 <details id="guide-photos" data-search="pictures images share texting"><summary><img src="guide-art/photos.webp" width="160" height="160" alt="" loading="lazy"><span>Send a photo to family</span></summary><div class="steps"><ol>
 <li>Open <strong>Photos</strong> and tap the photo you want to send.</li>
