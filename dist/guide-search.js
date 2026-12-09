@@ -4,6 +4,7 @@
   const heading = document.getElementById("guides-title");
   const results = document.getElementById("guide-results");
   const guideList = document.querySelector(".guide-list");
+  const titleLinks = new Map([...document.querySelectorAll(".guide-titles a")].map((link) => [link.hash, link]));
   const clear = document.getElementById("clear-guide-search");
   const filler = new Set(["a", "an", "can", "do", "how", "i", "my", "the", "to", "you"]);
   const guides = [...document.querySelectorAll(".guide-list [data-search]")].map((guide) => ({
@@ -42,13 +43,23 @@
     showMatches();
   }
 
+  function markTitle(guide) {
+    for (const [hash, link] of titleLinks) {
+      if (hash === `#${guide.id}`) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    }
+  }
+
   function openLinkedGuide() {
+    if (document.body?.hasAttribute("data-account-locked")) return;
     const match = guides.find(({ guide }) => guide.id && `#${guide.id}` === window.location.hash);
     if (!match) return;
     if (match.guide.hidden) resetSearch();
     match.guide.open = true;
+    markTitle(match.guide);
+    heading.scrollIntoView({ block: "start" });
+    guideList.scrollTop += match.guide.getBoundingClientRect().top - guideList.getBoundingClientRect().top - guideList.clientTop;
     match.guide.querySelector("summary").focus({ preventScroll: true });
-    match.guide.scrollIntoView({ block: "start" });
   }
 
   form.addEventListener("submit", (event) => {
@@ -70,7 +81,13 @@
   for (const link of document.querySelectorAll('a[href="#guides"]')) {
     link.addEventListener("click", resetSearch);
   }
-  for (const link of document.querySelectorAll(".topic-link, .nav-dropdown a")) {
+  guideList.addEventListener("toggle", (event) => {
+    const guide = event.target;
+    if (!guide.matches("details[data-search]")) return;
+    if (guide.open) markTitle(guide);
+    else titleLinks.get(`#${guide.id}`)?.removeAttribute("aria-current");
+  }, true);
+  for (const link of document.querySelectorAll(".topic-link, .nav-dropdown a, .guide-titles a")) {
     link.addEventListener("click", () => {
       if (link.hash === window.location.hash) openLinkedGuide();
     });
@@ -79,6 +96,7 @@
     if (event.target.closest(".saved-guide-link")?.hash === window.location.hash) openLinkedGuide();
   });
   window.addEventListener("hashchange", openLinkedGuide);
+  window.addEventListener("account-unlocked", openLinkedGuide);
   showMatches();
   form.hidden = false;
   openLinkedGuide();

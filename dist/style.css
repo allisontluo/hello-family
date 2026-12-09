@@ -105,7 +105,7 @@ h2 { font-size: clamp(2rem, 4vw, 3.25rem); }
 .outline { background: transparent; border-color: currentColor; color: var(--ink); }
 .outline:hover { background: var(--selected); }
 .secondary { display: block; width: fit-content; margin-top: .65rem; padding-block: .45rem; }
-.guides { padding-block: clamp(2.6rem, 6vw, 5.5rem); display: grid; grid-template-columns: minmax(15rem, 2fr) minmax(0, 3fr); align-items: start; gap: .8rem 2rem; }
+.guides { padding-block: clamp(2.6rem, 6vw, 5.5rem); display: grid; grid-template-columns: minmax(15rem, 2fr) minmax(0, 3fr); grid-template-rows: min-content 1fr; align-items: start; gap: .8rem 2rem; }
 .guides-intro p { margin-top: .65rem; }
 #guide-results:empty { margin-top: 0; }
 #clear-guide-search { margin-top: .75rem; }
@@ -244,12 +244,44 @@ select { font: inherit; }
 }
 
 .guide-list {
+  grid-column: 2;
+  grid-row: 1 / span 2;
   max-height: min(65vh, 37rem);
   overflow-y: auto;
   scrollbar-gutter: stable;
   scrollbar-color: var(--field) var(--surface);
   border: 1px solid var(--field);
   padding: .35rem;
+}
+.guide-titles {
+  position: sticky;
+  top: calc(var(--section-bar-height, 5rem) + .5rem);
+  z-index: 1;
+  max-height: min(56vh, 25rem);
+  overflow: auto;
+  scrollbar-color: var(--field) var(--surface);
+  scrollbar-gutter: stable;
+  border: 1px solid var(--field);
+  border-radius: .4rem;
+  background: var(--paper);
+}
+.guide-titles ul { list-style: none; margin: 0; padding: .25rem; }
+.guide-titles li { margin: 0; padding: 0; }
+.guide-titles a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  border-inline-start: 3px solid transparent;
+  padding: .35rem .6rem;
+  font-weight: 650;
+}
+.guide-titles a:focus-visible { outline-offset: -3px; }
+.guide-titles a:is(:hover, [aria-current]) { background: var(--selected); }
+.guide-titles a[aria-current] { border-inline-start-color: currentColor; font-weight: 800; }
+@media (max-width: 47rem) {
+  .guide-titles { margin-bottom: .65rem; }
+  .guide-titles ul { display: flex; gap: .3rem; }
+  .guide-titles li { flex: none; max-width: 13rem; }
 }
 .guide-example { margin: 1rem 0 0; }
 .guide-example figcaption { margin-top: .45rem; color: var(--muted); }

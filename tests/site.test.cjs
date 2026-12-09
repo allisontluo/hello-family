@@ -173,9 +173,12 @@ test("a homepage topic opens its guide even when search hid it", () => {
     textContent: "Share photos",
     dataset: { search: "pictures" },
     querySelector: () => ({ focus() { focused = true; } }),
-    scrollIntoView() { scrolled = true; },
+    getBoundingClientRect: () => ({ top: 320 }),
   };
   const { get, window } = browser("guide-search.js", new Map(), [photos]);
+  get("guides-title").scrollIntoView = () => { scrolled = true; };
+  get(".guide-list").getBoundingClientRect = () => ({ top: 80 });
+  get(".guide-list").clientTop = 1;
   get("guide-query").value = "scams";
   get("guide-search").dispatch("submit");
   assert.equal(photos.hidden, true);
@@ -186,6 +189,7 @@ test("a homepage topic opens its guide even when search hid it", () => {
   assert.equal(photos.open, true);
   assert.equal(get("guide-query").value, "");
   assert.equal(focused && scrolled, true);
+  assert.equal(get(".guide-list").scrollTop, 239);
 });
 
 test("display settings restore the theme and cap and reset text size", () => {

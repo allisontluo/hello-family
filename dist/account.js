@@ -53,7 +53,9 @@ async function enableAccounts() {
       return;
     }
     const target = byId(location.hash.slice(1));
-    if (target) {
+    if (target?.matches(".guide-list details")) {
+      window.dispatchEvent(new Event("account-unlocked"));
+    } else if (target) {
       window.requestAnimationFrame(() => target.scrollIntoView());
     } else {
       byId("main").focus();
