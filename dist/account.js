@@ -1,23 +1,13 @@
 import { accountConfig } from "./account-config.js";
 
-if (accountConfig.url && accountConfig.publishableKey) {
-  enableAccounts().catch(() => {
-    const trigger = document.getElementById("open-account");
-    trigger.hidden = false;
-    trigger.addEventListener("click", () => {
-      const dialog = document.getElementById("account-dialog");
-      document.getElementById("account-form").hidden = true;
-      document.getElementById("account-options").hidden = true;
-      document.getElementById("account-intro").hidden = true;
-      document.getElementById("account-error").textContent =
-        "Accounts are unavailable right now. You can still use all the guides.";
-      dialog.showModal();
-    });
-    document.getElementById("close-account").addEventListener("click", () => {
-      document.getElementById("account-dialog").close();
-    });
-  });
-}
+import { setupLearningProgress } from "./learning-progress.js";
+
+enableAccounts().catch(() => {
+  document.getElementById("account-loading").textContent = "Sign-in is temporarily unavailable.";
+  const retry = document.getElementById("account-retry");
+  retry.hidden = false;
+  retry.addEventListener("click", () => location.reload());
+});
 
 async function loadClient() {
   const script = document.createElement("script");
@@ -39,72 +29,39 @@ async function enableAccounts() {
   const byId = (id) => document.getElementById(id);
   const trigger = byId("open-account");
   const dialog = byId("account-dialog");
-  const form = byId("account-form");
-  const email = byId("account-email");
-  const password = byId("account-password");
-  const submit = byId("account-submit");
   const error = byId("account-error");
-  const status = byId("account-status");
   const savedList = byId("saved-guide-list");
   const library = new Map();
+  const progress = setupLearningProgress(client, dialog);
+  const google = byId("account-google");
   let session = null;
-  let mode = "signin";
   let saved = new Set();
   let canSave = false;
-  let pending = false;
   let loadNumber = 0;
 
-  const modes = {
-    signin: ["Sign in", "Sign in"],
-    signup: ["Create an account", "Create account"],
-    recover: ["Reset your password", "Send reset link"],
-    newPassword: ["Choose a new password", "Save new password"],
-  };
-  const redirect = (recovery = false) => {
-    const url = new URL(window.location.pathname, window.location.origin);
-    if (recovery) url.searchParams.set("account", "recover");
-    return url.href;
-  };
-
-  function selectMode(next, focus = true) {
-    mode = next;
-    status.textContent = "";
-    error.textContent = "";
-    password.value = "";
-    const newPassword = mode === "newPassword";
-    const recovering = mode === "recover";
-    const creating = mode === "signup" || newPassword;
-    byId("account-email-field").hidden = newPassword;
-    byId("account-password-field").hidden = recovering;
-    byId("account-password-help").hidden = !creating;
-    password.setAttribute("aria-describedby", "account-password-help");
-    email.required = !newPassword;
-    password.required = !recovering;
-    password.minLength = creating ? 12 : 0;
-    password.autocomplete = creating ? "new-password" : "current-password";
-    byId("account-create").hidden = mode !== "signin";
-    byId("account-recover").hidden = mode !== "signin";
-    byId("account-back").hidden = mode === "signin" || newPassword;
-    submit.textContent = modes[mode][1];
-    showAccount(focus);
-  }
-
   function showAccount(focus = false) {
-    const signedIn = session && mode !== "newPassword";
-    trigger.textContent = signedIn ? "My account" : "Sign in";
-    byId("account-title").textContent = signedIn ? "My account" : modes[mode][0];
-    byId("account-intro").hidden = mode === "newPassword";
-    form.hidden = Boolean(signedIn);
-    byId("account-options").hidden = Boolean(signedIn) || mode === "newPassword";
-    byId("saved-account").hidden = !signedIn;
-    byId("account-identity").textContent = signedIn ? `Signed in as ${session.user.email}` : "";
-    if (focus && dialog.open) {
-      (signedIn ? byId("close-account") : mode === "newPassword" ? password : email).focus();
+    const signedIn = Boolean(session);
+    document.body.toggleAttribute("data-account-locked", !signedIn);
+    byId("account-start").hidden = signedIn;
+    trigger.hidden = !signedIn;
+    byId("account-loading").hidden = true;
+    byId("account-options").hidden = signedIn;
+    byId("account-identity").textContent = signedIn && session.user.email ? `Signed in as ${session.user.email}` : "";
+    if (!focus) return;
+    if (!signedIn) {
+      byId("account-title").focus();
+      return;
+    }
+    const target = byId(location.hash.slice(1));
+    if (target) {
+      window.requestAnimationFrame(() => target.scrollIntoView());
+    } else {
+      byId("main").focus();
     }
   }
 
   function showSaved() {
-    const signedIn = session && mode !== "newPassword";
+    const signedIn = Boolean(session);
     const entries = [];
     for (const [id, item] of library) {
       const isSaved = saved.has(id);
@@ -130,7 +87,7 @@ async function enableAccounts() {
   async function readSaved() {
     const request = ++loadNumber;
     const account = session?.user.id;
-    if (mode === "newPassword" || !account) return;
+    if (!account) return;
     try {
       const { data, error: failure } = await client.from("saved_guides").select("guide_id");
       if (request !== loadNumber || account !== session?.user.id) return;
@@ -144,17 +101,14 @@ async function enableAccounts() {
   }
 
   function openAccount() {
+    if (!session) return;
     if (!dialog.open) dialog.showModal();
-    showAccount(true);
-    if (session) void readSaved();
+    void readSaved();
+    progress.retry();
   }
 
   async function toggleGuide(id, button, result) {
-    if (!session || mode === "newPassword") {
-      openAccount();
-      if (mode !== "newPassword") status.textContent = "Sign in or create an account to save this guide.";
-      return;
-    }
+    if (!session) return;
     if (!canSave) {
       await readSaved();
       if (!canSave || !session) {
@@ -194,6 +148,7 @@ async function enableAccounts() {
     button.addEventListener("click", () => toggleGuide(id, button, result));
     slot.append(button, result);
     library.set(id, { label, button, result });
+    progress.addGuide(id, label, slot);
   }
 
   for (const guide of document.querySelectorAll(".guide-list details[id]")) {
@@ -201,73 +156,44 @@ async function enableAccounts() {
   }
   addSaveButton("face-help", "How to use FaceTime", byId("save-facetime-slot"));
 
-  form.addEventListener("submit", async (event) => {
-    event.preventDefault();
-    if (pending || !form.reportValidity()) return;
-    pending = true;
-    submit.disabled = true;
-    const submittedMode = mode;
-    const address = email.value.trim();
-    const secret = password.value;
-    password.value = "";
+  trigger.addEventListener("click", openAccount);
+  google.addEventListener("click", async () => {
+    google.disabled = true;
     error.textContent = "";
-    status.textContent = "Working…";
+    const redirectTo = new URL(window.location.pathname, window.location.origin);
+    redirectTo.hash = location.hash;
     try {
-      if (submittedMode === "recover") {
-        const { error: failure } = await client.auth.resetPasswordForEmail(address, { redirectTo: redirect(true) });
-        if (failure && failure.status !== 429) throw failure;
-        status.textContent = "If your email has an account, look for a reset link. Open it in this browser.";
-      } else if (submittedMode === "newPassword") {
-        const { error: failure } = await client.auth.updateUser({ password: secret });
-        if (failure) throw failure;
-        selectMode("signin");
-        status.textContent = "Your password was updated.";
-      } else if (submittedMode === "signup") {
-        const { error: failure } = await client.auth.signUp({
-          email: address, password: secret, options: { emailRedirectTo: redirect() },
-        });
-        if (failure) throw failure;
-        selectMode("signin");
-        status.textContent = "Check your email for a confirmation link before signing in.";
-      } else {
-        const { error: failure } = await client.auth.signInWithPassword({ email: address, password: secret });
-        if (failure) throw failure;
-        status.textContent = "";
-      }
+      const { error: failure } = await client.auth.signInWithOAuth({
+        provider: "google",
+        options: { redirectTo: redirectTo.href, queryParams: { prompt: "select_account" } },
+      });
+      if (failure) throw failure;
     } catch {
-      status.textContent = "";
-      error.textContent = {
-        signin: "Could not sign in. Check your email and password, or choose Forgot password.",
-        signup: "Could not create the account. Check your email and password, then try again.",
-        recover: "Could not request a reset link. Try again in a moment.",
-        newPassword: "Could not save the new password. Use at least 12 characters, or request a fresh link.",
-      }[submittedMode];
-    } finally {
-      pending = false;
-      submit.disabled = false;
+      error.textContent = "Google sign-in could not open. Try again.";
+      google.disabled = false;
     }
   });
-
-  trigger.addEventListener("click", openAccount);
   byId("close-account").addEventListener("click", () => dialog.close());
-  dialog.addEventListener("close", () => { password.value = ""; });
-  byId("account-create").addEventListener("click", () => selectMode("signup"));
-  byId("account-recover").addEventListener("click", () => selectMode("recover"));
-  byId("account-back").addEventListener("click", () => selectMode("signin"));
   byId("account-sign-out").addEventListener("click", async (event) => {
     const button = event.currentTarget;
     button.disabled = true;
     try {
+      await progress.finishSaving();
       const { error: failure } = await client.auth.signOut({ scope: "local" });
       if (failure) throw failure;
     } catch {
-      error.textContent = "Could not sign out. Reconnect to the internet and try again.";
+      byId("sign-out-error").textContent = "Could not sign out. Reconnect to the internet and try again.";
     } finally {
       button.disabled = false;
     }
   });
 
-  const attemptedRecovery = new URLSearchParams(location.search).get("account") === "recover";
+  const parameters = new URLSearchParams(location.search);
+  if (parameters.has("error")) {
+    error.textContent = "Google sign-in didn’t finish. Select Continue with Google to try again.";
+    history.replaceState(null, "", location.pathname + location.hash);
+  }
+
   client.auth.onAuthStateChange((event, nextSession) => {
     const accountChanged = session?.user.id !== nextSession?.user.id;
     session = nextSession;
@@ -277,28 +203,18 @@ async function enableAccounts() {
       canSave = false;
       for (const item of library.values()) item.result.textContent = "";
     }
-    if (event === "PASSWORD_RECOVERY") {
-      selectMode("newPassword");
-      history.replaceState(null, "", location.pathname);
-      openAccount();
-    } else if (event === "SIGNED_OUT") {
-      form.reset();
-      selectMode("signin");
-    } else {
-      showAccount(accountChanged);
-      if (event === "INITIAL_SESSION" && attemptedRecovery && mode !== "newPassword") {
-        history.replaceState(null, "", location.pathname);
-        if (!session) {
-          selectMode("recover");
-          openAccount();
-          error.textContent = "This reset link could not be opened. Ask for a new link and use the same browser.";
-        }
-      }
+    if (event === "SIGNED_OUT") {
+      if (dialog.open) dialog.close();
+      byId("sign-out-error").textContent = "";
     }
+    showAccount(accountChanged);
     showSaved();
-    if (session && mode !== "newPassword") window.setTimeout(readSaved, 0);
+    const accountId = session?.user.id ?? null;
+    // Supabase API calls must run after the auth callback returns.
+    window.setTimeout(() => {
+      if (accountId !== (session?.user.id ?? null)) return;
+      progress.setAccount(accountId);
+      if (accountChanged && accountId) void readSaved();
+    }, 0);
   });
-  showAccount();
-  showSaved();
-  trigger.hidden = false;
 }

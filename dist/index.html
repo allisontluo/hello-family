@@ -72,21 +72,10 @@
 <h1 id="account-title" tabindex="-1">Sign in to Phone at Your Pace</h1>
 <p id="account-intro">Pick up where you left off and keep track of the guides you finish.</p>
 <p id="account-loading" role="status">Checking for a saved sign-in…</p>
-<form id="account-form" hidden>
-<div id="account-email-field"><label for="account-email">Email address</label>
-<input id="account-email" type="email" name="email" autocomplete="username" required></div>
-<div id="account-password-field"><label for="account-password">Password</label>
-<input id="account-password" type="password" name="password" autocomplete="current-password" required>
-<p id="account-password-help" class="account-note" hidden>Use at least 12 characters. You can paste a password or use a password manager.</p></div>
-<button class="primary account-action" id="account-submit" type="submit">Sign in</button>
-</form>
 <div class="actions" id="account-options" hidden>
-<button class="outline" id="account-google" type="button" hidden>Continue with Google</button>
-<button class="outline" id="account-create" type="button">Create account</button>
-<button class="outline" id="account-recover" type="button">Forgot password?</button>
-<button class="outline" id="account-back" type="button" hidden>Back to sign in</button>
+<button class="primary" id="account-google" type="button">Continue with Google</button>
 </div>
-<p id="account-status" role="status"></p>
+<a class="secondary" href="https://accounts.google.com/signin/recovery">Recover your Google account</a>
 <p id="account-error" role="alert"></p>
 <button class="outline account-action" id="account-retry" type="button" hidden>Try again</button>
 <noscript>Turn on JavaScript in your browser to sign in.</noscript>
@@ -285,6 +274,7 @@
 <a class="secondary" id="resume-practice" href="#practice">Open practice</a>
 <h3>Guides you’ve finished</h3>
 <p id="progress-guides-status" role="status"></p>
+<button class="outline account-action" id="retry-progress" type="button" hidden>Retry loading progress</button>
 <ul class="account-guide-list" id="finished-guide-list"></ul>
 <h3>Saved guides</h3>
 <p id="account-empty"></p>

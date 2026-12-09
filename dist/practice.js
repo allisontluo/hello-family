@@ -56,9 +56,10 @@
     showVideoControls();
   });
 
+  const accountMode = Boolean(byId("account-start")?.matches?.(".account-start"));
   let guestStep = 0;
   let canSave = true;
-  let state = loadState();
+  let state = accountMode ? { active: null, profiles: {} } : loadState();
 
   function loadState() {
     const loaded = { active: null, profiles: {} };
@@ -120,7 +121,7 @@
     }
     showVideoControls();
     back.hidden = step === 0;
-    byId("practice-save").textContent = progressMessage();
+    if (!accountMode) byId("practice-save").textContent = progressMessage();
   }
 
   function progressMessage() {
@@ -130,7 +131,10 @@
   }
 
   function goToStep(step) {
-    if (state.active) {
+    if (accountMode) {
+      guestStep = step;
+      window.dispatchEvent(new CustomEvent("practice-checkpoint", { detail: step }));
+    } else if (state.active) {
       state.profiles[state.active] = step;
       saveState();
     } else {
@@ -185,6 +189,17 @@
     goToStep(step === complete ? 0 : step + 1);
   });
   back.addEventListener("click", () => goToStep(Math.max(0, currentStep() - 1)));
+
+  if (accountMode) {
+    window.addEventListener("practice-restore", (event) => {
+      const step = event.detail;
+      if (!Number.isInteger(step) || step < 0 || step > complete) return;
+      guestStep = step;
+      showStep();
+      byId("practice-panel").hidden = false;
+    });
+    return;
+  }
 
   profileButton.addEventListener("click", () => profile.showModal());
   byId("close-profile").addEventListener("click", () => profile.close());

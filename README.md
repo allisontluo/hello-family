@@ -33,16 +33,16 @@ Automated tests cover guest completion and restart, profile persistence and sign
 
 Codex read the assignment reference and helped implement and test this revision. Project decisions and future participant findings should be reviewed and recorded by the student.
 
-## Hosted accounts and saved guides
+## Google sign-in and My progress
 
-The real account feature uses Supabase Auth for email verification, password hashing, persistent sessions and password reset. Signing in unlocks saving and removing guides from an account-specific list. Written guides, FaceTime, and the browser-only practice demo are available without an email address. A shared device user should sign out when finished.
+Supabase Auth signs users in through Google and keeps their session across reloads. My progress saves the current FaceTime practice step, guides the user marks finished, and guides they bookmark. Progress follows each account across devices. Google handles account recovery. Sign out when you finish on a shared device.
 
-Before enabling accounts on GitHub Pages:
+Before publishing the required sign-in screen:
 
-1. Create or select a Supabase project for Phone at Your Pace. Run `supabase/saved-guides.sql` once. This table uses row-level policies for the signed-in account.
-2. Enable email/password sign-in and email confirmation, and set the minimum password length to 12. Set the Site URL to `https://allisontluo.github.io/hello-family/`, and allow that URL plus `https://allisontluo.github.io/hello-family/?account=recover` as redirects.
-3. Set up and test an email sender for verification and recovery. Supabase's default testing sender only sends to authorized team addresses.
-4. Fill in the project URL and publishable key in `dist/account-config.js`. The browser needs only the publishable key. Keep database passwords, service-role keys and email credentials out of the repository.
-5. Use test accounts to verify confirmation, sign-in after reload, adding and removing saved guides, isolation between two accounts, sign-out on a shared device, and password recovery. Open confirmation and reset links in the same browser that started the request because this site uses PKCE.
+1. Enable Google under the project's Supabase Auth sign-in providers. The OAuth Web client in Google Auth Platform uses the site origin `https://allisontluo.github.io` and the project's Supabase callback ending in `/auth/v1/callback`. Enter the OAuth client secret in Supabase.
+2. Set the Supabase Site URL and allowed redirect to `https://allisontluo.github.io/hello-family/`. Apply `supabase/saved-guides.sql` and `supabase/learning-progress.sql` on new projects. Both tables restrict access to the signed-in owner.
+3. Verify Google sign-in with a visitor account, saved progress across reloads and devices, and sign-out on a shared browser. Google redirect testing requires the deployed site or a local redirect URL explicitly allowed in Supabase.
 
-The account UI stays hidden while the project configuration is empty. The browser does not store raw passwords. Supabase sessions and saved guides are separate from the explicitly labeled local practice demo.
+The browser uses the Supabase publishable key. Keep the Google OAuth client secret, Supabase secret keys and database credentials out of Git.
+
+Reminder times are saved in the current browser. Calendar downloads create separate recurring events when imported.
