@@ -39,6 +39,11 @@ export function setupLearningProgress(client, dialog) {
       : loaded ? `${rows.length} of ${guides.size} guides finished.`
       : "Your progress could not be loaded. Open My progress again to retry.";
     byId("retry-progress").hidden = !failed;
+    byId("retry-practice").hidden = !failed;
+    byId("practice-loading").hidden = loaded;
+    byId("practice-load-status").textContent = failed
+      ? "Your practice step could not be loaded."
+      : "Loading your practice step…";
   }
 
   async function load() {
@@ -96,7 +101,9 @@ export function setupLearningProgress(client, dialog) {
     void save(practiceId, event.detail, practiceStatus);
   });
   byId("resume-practice").addEventListener("click", () => dialog.close());
-  byId("retry-progress").addEventListener("click", () => { void load(); });
+  for (const id of ["retry-progress", "retry-practice"]) {
+    byId(id).addEventListener("click", () => { void load(); });
+  }
 
   return {
     addGuide(id, label, slot) {
