@@ -124,6 +124,7 @@ test("real FaceTime form validates and formats numbers and email addresses", () 
   assert.equal(get("#call-error").hidden, false);
   submit("+1 (415) 555-0100");
   assert.equal(window.location.href, "facetime:+14155550100");
+  assert.equal(get("#call-error").hidden, true);
   submit("4155550100");
   assert.equal(window.location.href, "facetime:4155550100");
   submit("＋１ (４１５) ５５５‑０１００\u200B");

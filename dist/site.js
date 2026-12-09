@@ -41,5 +41,6 @@ form.addEventListener("submit", (event) => {
     return;
   }
 
+  clearError();
   window.location.href = "facetime:" + address;
 });
