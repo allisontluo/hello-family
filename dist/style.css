@@ -136,6 +136,7 @@ label { display: block; margin: 1rem 0 .35rem; font-weight: 700; }
 input { color: var(--ink); width: 100%; min-height: 3rem; padding: .45rem .65rem; background: var(--input); border: 2px solid var(--field); border-radius: .35rem; }
 input::placeholder { color: var(--muted); opacity: 1; }
 input[aria-invalid="true"] { border-color: var(--error-border); }
+#call-format { color: var(--muted); margin-top: .55rem; }
 #call-error { color: var(--error); margin-top: .4rem; font-weight: 650; }
 .actions { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: 1.15rem; }
 @media (max-width: 47rem) {

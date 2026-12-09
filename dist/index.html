@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Start a FaceTime call and learn everyday iPhone tasks with clear, step-by-step guides.">
 <title>Phone at Your Pace · iPhone Help</title>
-<link rel="stylesheet" href="style.css?v=end-call">
+<link rel="stylesheet" href="style.css?v=call-format">
 <script src="display-settings.js" defer></script>
 <script src="site.js?v=phone-format-2" defer></script>
 <script src="practice.js?v=end-call" defer></script>
@@ -189,7 +189,8 @@
 <p id="call-tip">Use an Apple device with FaceTime set up. The device may ask you to confirm the call.</p>
 <form id="call-form" novalidate>
 <label for="recipient">Phone number or FaceTime email</label>
-<input id="recipient" name="recipient" type="text" placeholder="Phone number or email" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="call-tip call-error" required>
+<input id="recipient" name="recipient" type="text" placeholder="Phone number or email" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="call-format call-error" required>
+<p id="call-format">For U.S. numbers, enter all 10 digits, including the area code. For example, <strong>4155550100</strong> or <strong>(415) 555-0100</strong>. Parentheses, spaces, and dashes are optional. For international numbers, start with <strong>+</strong> and the country code.</p>
 <p id="call-error" role="alert" hidden></p>
 <div class="actions"><button class="primary" type="submit">Call with FaceTime</button><button id="close-call" class="outline" type="button">Cancel</button></div>
 </form>
