@@ -189,9 +189,26 @@ select { font: inherit; }
 .nav-dropdown a:focus-visible { outline-offset: -2px; }
 .nav, .secondary { min-height: 44px; display: flex; align-items: center; }
 .guide-search { padding-block: 0 .55rem; }
-.search-controls { display: flex; gap: .5rem; max-width: 31rem; margin-inline-start: auto; }
-.search-controls input { min-width: 0; }
+.search-controls { position: relative; display: flex; gap: .5rem; max-width: 31rem; margin-inline-start: auto; }
+.search-field { flex: 1; min-width: 0; }
 .search-controls button { flex: none; }
+.search-suggestions {
+  position: absolute;
+  inset: calc(100% + .3rem) 0 auto;
+  z-index: 2;
+  max-height: min(40vh, 18rem);
+  overflow-y: auto;
+  margin: 0;
+  padding: .25rem;
+  border: 1px solid var(--field);
+  border-radius: .4rem;
+  background: var(--input);
+  list-style: none;
+}
+.search-suggestions li { margin: 0; padding: 0; }
+.search-suggestions a { display: flex; align-items: center; min-height: 44px; padding: .4rem .6rem; font-weight: 650; }
+.search-suggestions a:is(:hover, :focus-visible) { background: var(--selected); }
+.search-suggestions a:focus-visible { outline-offset: -3px; }
 .practice { background: var(--paper); }
 .profile-trigger { margin-top: 1.05rem; }
 .practice-grid {
@@ -311,8 +328,22 @@ select { font: inherit; }
 .account-guide-list a { display: inline-block; padding-block: .45rem; }
 .save-guide-status:empty { margin: 0; }
 
-.account-start { max-width: 36rem; padding-block: clamp(2rem, 6vw, 4rem); }
-.account-start h1 { font-size: clamp(2.1rem, 4.6vw, 3.2rem); }
+.account-start { padding-block: clamp(1.5rem, 4vw, 3rem); }
+.welcome-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.16fr); align-items: center; gap: clamp(1.5rem, 4vw, 3.5rem); }
+.account-start h1 { font-size: clamp(2.15rem, 4.7vw, 3.75rem); max-width: 14ch; }
+.welcome-copy #account-intro { max-width: 35ch; font-size: 1.12rem; margin-top: 1rem; }
+.welcome-art { display: block; width: 100%; height: auto; filter: saturate(.7); }
+[data-theme="dark"] .welcome-art { filter: saturate(.65) brightness(.82); }
+.welcome-preview { margin-top: clamp(1.5rem, 4vw, 3rem); padding: clamp(1rem, 2.5vw, 1.9rem); background: var(--surface); }
+.welcome-preview h2 { font-size: 1.5rem; }
+.welcome-preview ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .85rem 1.5rem; padding: 0; margin: .85rem 0 0; list-style: none; }
+.welcome-preview li { margin: 0; padding: 0; }
+.welcome-preview strong { display: block; font-size: 1.12rem; line-height: 1.25; }
+.welcome-preview p { margin-top: .3rem; color: var(--muted); }
+@media (max-width: 47rem) {
+  .welcome-hero, .welcome-preview ul { grid-template-columns: minmax(0, 1fr); }
+  .welcome-art { max-width: 28rem; }
+}
 .account-note, #account-intro, #account-loading { margin-top: .7rem; color: var(--muted); }
 #sign-out-error { color: var(--error); font-weight: 650; }
 .guide-progress { margin-top: .7rem; }

@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Start a FaceTime call and learn everyday iPhone tasks with clear, step-by-step guides.">
 <title>Phone at Your Pace · iPhone Help</title>
-<link rel="stylesheet" href="style.css?v=account-guide-titles">
+<link rel="stylesheet" href="style.css?v=welcome-screen">
 <script src="display-settings.js" defer></script>
 <script src="site.js?v=phone-format-2" defer></script>
 <script src="practice.js?v=account-progress" defer></script>
-<script src="guide-search.js?v=account-guide-titles" defer></script>
+<script src="guide-search.js?v=search-suggestions" defer></script>
 <script src="section-navigation.js?v=2" defer></script>
 <script src="nav-menus.js" defer></script>
 <script type="module" src="account.js?v=guide-titles"></script>
@@ -64,23 +64,41 @@
 <form class="wrap guide-search" id="guide-search" role="search" aria-label="Tutorials" hidden>
 <label class="sr-only" for="guide-query">Search tutorials</label>
 <div class="search-controls">
+<div class="search-field">
 <input id="guide-query" type="search" name="q" placeholder="Search tutorials" autocomplete="off">
+<ul class="search-suggestions" id="guide-suggestions" aria-label="Matching topics" hidden></ul>
+<p class="sr-only" id="guide-suggestion-status" role="status"></p>
+</div>
 <button class="outline" type="submit">Search</button>
 </div>
 </form>
 </header>
 <main id="main" tabindex="-1">
 <section class="wrap account-start" id="account-start" aria-labelledby="account-title">
-<h1 id="account-title" tabindex="-1">Sign in to Phone at Your Pace</h1>
-<p id="account-intro">Pick up where you left off and keep track of the guides you finish.</p>
+<div class="welcome-hero">
+<div class="welcome-copy">
+<h1 id="account-title" tabindex="-1">Get comfortable with your iPhone</h1>
+<p id="account-intro">Learn one step at a time. Sign in to save your progress and pick up where you left off.</p>
 <p id="account-loading" role="status">Checking for a saved sign-in…</p>
 <div class="actions" id="account-options" hidden>
 <button class="primary" id="account-google" type="button">Continue with Google</button>
 </div>
+<p class="account-note">Google may show <strong>skgccetwjrbdyugecfgv.supabase.co</strong>, the address this site uses for sign-in.</p>
 <a class="secondary" href="https://accounts.google.com/signin/recovery">Recover your Google account</a>
 <p id="account-error" role="alert"></p>
 <button class="outline account-action" id="account-retry" type="button" hidden>Try again</button>
 <noscript>Turn on JavaScript in your browser to sign in.</noscript>
+</div>
+<img class="welcome-art" src="family-illustration.webp" width="1320" height="990" alt="">
+</div>
+<div class="welcome-preview">
+<h2>What you can do here</h2>
+<ul>
+<li><strong>Practice a FaceTime call</strong><p>Try a pretend call before calling someone you know.</p></li>
+<li><strong>Learn everyday iPhone skills</strong><p>Follow illustrated guides for sharing photos, joining Wi-Fi, and more.</p></li>
+<li><strong>Set medication reminders</strong><p>Choose a daily time and add the reminder to your calendar.</p></li>
+</ul>
+</div>
 </section>
 
 <section class="wrap home" id="home" aria-labelledby="home-title">
