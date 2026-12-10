@@ -45,4 +45,6 @@ Before publishing the required sign-in screen:
 
 The browser uses the Supabase publishable key. Keep the Google OAuth client secret, Supabase secret keys and database credentials out of Git.
 
+Username accounts use Supabase Auth and the `username-account` Edge Function. For a new project, apply `supabase/username-accounts.sql` and deploy the function. It handles requests before sign-in, validates passwords and recovery codes, and limits request volume. Users need their saved recovery code to reset a username password.
+
 Reminder times are saved in the current browser. Calendar downloads create separate recurring events when imported.

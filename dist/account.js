@@ -1,6 +1,7 @@
 import { accountConfig } from "./account-config.js";
 
 import { setupLearningProgress } from "./learning-progress.js";
+import { setupUsernameAccounts } from "./username-accounts.js";
 
 enableAccounts().catch(() => {
   document.getElementById("account-loading").textContent = "Sign-in is temporarily unavailable.";
@@ -26,6 +27,7 @@ async function loadClient() {
 
 async function enableAccounts() {
   const client = await loadClient();
+  setupUsernameAccounts(client);
   const byId = (id) => document.getElementById(id);
   const trigger = byId("open-account");
   const dialog = byId("account-dialog");
@@ -46,7 +48,8 @@ async function enableAccounts() {
     trigger.hidden = !signedIn;
     byId("account-loading").hidden = true;
     byId("account-options").hidden = signedIn;
-    byId("account-identity").textContent = signedIn && session.user.email ? `Signed in as ${session.user.email}` : "";
+    const identity = session?.user.app_metadata?.pace_username ?? session?.user.email;
+    byId("account-identity").textContent = identity ? `Signed in as ${identity}` : "";
     if (!focus) return;
     if (!signedIn) {
       byId("account-title").focus();

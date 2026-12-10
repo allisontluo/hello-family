@@ -5,15 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Start a FaceTime call and learn everyday iPhone tasks with clear, step-by-step guides.">
 <title>Phone at Your Pace · iPhone Help</title>
-<link rel="stylesheet" href="style.css?v=welcome-screen">
-<script src="display-settings.js" defer></script>
+<link rel="stylesheet" href="style.css?v=larger-text">
+<script src="display-settings.js?v=larger-text" defer></script>
 <script src="site.js?v=phone-format-2" defer></script>
 <script src="practice.js?v=account-progress" defer></script>
 <script src="guide-search.js?v=search-suggestions" defer></script>
 <script src="section-navigation.js?v=2" defer></script>
 <script src="nav-menus.js" defer></script>
-<script type="module" src="account.js?v=guide-titles"></script>
+<script type="module" src="account.js?v=username-accounts"></script>
 <script src="reminders.js" defer></script>
+<script src="scam-practice.js" defer></script>
 </head>
 <body id="top" data-account-locked>
 <a class="skip" href="#main">Skip to content</a>
@@ -78,12 +79,13 @@
 <div class="welcome-hero">
 <div class="welcome-copy">
 <h1 id="account-title" tabindex="-1">Get comfortable with your iPhone</h1>
-<p id="account-intro">Learn one step at a time. Sign in to save your progress and pick up where you left off.</p>
+<p id="account-intro">Sign in to save your progress.</p>
 <p id="account-loading" role="status">Checking for a saved sign-in…</p>
 <div class="actions" id="account-options" hidden>
 <button class="primary" id="account-google" type="button">Continue with Google</button>
+<button class="outline" id="account-username" type="button" aria-haspopup="dialog">Use a username</button>
 </div>
-<p class="account-note">Google may show <strong>skgccetwjrbdyugecfgv.supabase.co</strong>, the address this site uses for sign-in.</p>
+<p class="account-note">Google may show our sign-in address, <strong>skgccetwjrbdyugecfgv.supabase.co</strong>.</p>
 <a class="secondary" href="https://accounts.google.com/signin/recovery">Recover your Google account</a>
 <p id="account-error" role="alert"></p>
 <button class="outline account-action" id="account-retry" type="button" hidden>Try again</button>
@@ -94,9 +96,9 @@
 <div class="welcome-preview">
 <h2>What you can do here</h2>
 <ul>
-<li><strong>Practice a FaceTime call</strong><p>Try a pretend call before calling someone you know.</p></li>
-<li><strong>Learn everyday iPhone skills</strong><p>Follow illustrated guides for sharing photos, joining Wi-Fi, and more.</p></li>
-<li><strong>Set medication reminders</strong><p>Choose a daily time and add the reminder to your calendar.</p></li>
+<li><strong>Practice a FaceTime call</strong></li>
+<li><strong>Learn everyday iPhone skills</strong></li>
+<li><strong>Set medication reminders</strong></li>
 </ul>
 </div>
 </section>
@@ -117,7 +119,7 @@
 <div class="wrap hero-grid">
 <div class="intro">
 <h2 id="hero-title">Let’s FaceTime.</h2>
-<p>Call someone you love using their phone number or FaceTime email address.</p>
+<p>Use a phone number or FaceTime email.</p>
 <button class="primary" id="open-call" type="button">Start a FaceTime call</button>
 <a class="secondary" href="#practice">Practice a call</a>
 </div>
@@ -128,7 +130,7 @@
 <div class="wrap practice-grid">
 <div class="practice-intro">
 <h2 id="practice-title">Try a practice call</h2>
-<p>Try a pretend video call with Alex. Your camera and microphone stay off.</p>
+<p>Practice with Alex. Your camera and microphone stay off.</p>
 <button class="profile-trigger outline" id="open-profile" type="button" aria-haspopup="dialog" hidden>Demo sign-in</button>
 </div>
 <div id="practice-loading">
@@ -160,7 +162,7 @@
 <section class="wrap guides" id="guides" aria-labelledby="guides-title">
 <div class="guides-intro">
 <h2 id="guides-title" tabindex="-1">Everyday iPhone guides</h2>
-<p>Choose a title, then scroll through its steps.</p>
+<p>Choose a guide to open its steps.</p>
 <p id="guide-results" role="status"></p>
 <button class="outline" id="clear-guide-search" type="button" hidden>Show all guides</button>
 </div>
@@ -226,6 +228,17 @@
 </ol>
 <p><a href="https://consumer.ftc.gov/articles/how-avoid-scam">Read more from the FTC</a><a href="https://reportfraud.ftc.gov/">Report a scam in the U.S.</a></p>
 <figure class="guide-example"><div class="example-screen" aria-hidden="true"><strong>Unknown sender</strong><span>Your account will close today.</span><strong class="example-target">“Send us your sign-in code now.”</strong></div><figcaption><strong>Example screen.</strong> Urgency and a request for a sign-in code are warning signs.</figcaption></figure>
+<section class="scam-practice" id="scam-practice" aria-labelledby="scam-practice-title" hidden>
+<h3 id="scam-practice-title">Practice spotting scams</h3>
+<p id="scam-count"></p>
+<h4 id="scam-question" tabindex="-1"></h4>
+<div class="actions" id="scam-choices" role="group" aria-labelledby="scam-question">
+<button type="button" class="outline"></button>
+<button type="button" class="outline"></button>
+</div>
+<p id="scam-feedback" role="status"></p>
+<button type="button" class="primary" id="scam-next" hidden>Next example</button>
+</section>
 </div></details>
 <a class="guide-link" id="guide-facetime" href="#face-help" data-search="facetime face time video call family setup"><img src="guide-art/video-call.webp" width="160" height="160" alt="" loading="lazy"><span>Make a FaceTime call</span></a>
 </div>
@@ -233,7 +246,7 @@
 <section class="wrap reminders" id="reminders" aria-labelledby="reminders-title">
 <div class="reminders-intro">
 <h2 id="reminders-title">Medication reminders</h2>
-<p>Choose a time for a daily reminder. This browser saves the times you choose on this device.</p>
+<p>Choose a daily time. Reminders save in this browser.</p>
 <details>
 <summary>Set up reminders on an iPhone</summary>
 <div class="steps">
@@ -255,7 +268,7 @@
 <p id="reminder-status" role="status"></p>
 <ul id="reminder-list" aria-label="Daily reminders"></ul>
 <h3>Notifications</h3>
-<p id="notification-help">Website alerts work while this page is open. For alerts when it’s closed, download a calendar reminder, add it to your calendar, and check that it has an alert.</p>
+<ul id="notification-help"><li><strong>While the site is open:</strong> Use website alerts.</li><li><strong>After closing it:</strong> Add the reminder to your calendar and check that it has an alert.</li></ul>
 <div class="actions">
 <button class="outline" id="enable-reminder-notifications" type="button" hidden>Turn on notifications</button>
 <button class="outline" id="test-reminder" type="button">Test notification</button>
@@ -334,6 +347,33 @@
 </div>
 </fieldset>
 <div class="actions"><button class="primary" id="close-display" type="button">Done</button></div>
+</dialog>
+<dialog id="username-dialog" aria-labelledby="username-title">
+<h2 id="username-title">Sign in with a username</h2>
+<form id="username-form">
+<label for="username-input">Username</label>
+<input id="username-input" name="username" autocomplete="username" required pattern="[A-Za-z0-9_]{3,24}">
+<p class="account-note">Use 3 to 24 letters, numbers, or underscores.</p>
+<label for="username-password">Password</label>
+<input id="username-password" type="password" name="password" autocomplete="current-password" required>
+<div id="username-recovery-field" hidden>
+<label for="username-recovery">Recovery code</label>
+<input id="username-recovery" name="recovery" autocomplete="off" spellcheck="false">
+</div>
+<div class="actions"><button id="username-submit" class="primary" type="submit">Sign in</button></div>
+</form>
+<div id="username-created" hidden>
+<p>Keep this code private. Use it to reset your password.</p>
+<label for="username-new-code">Your recovery code</label>
+<input id="username-new-code" readonly>
+</div>
+<p id="username-status" class="account-note" role="status"></p>
+<div class="actions">
+<button class="outline" id="username-create" type="button">Create an account</button>
+<button class="outline" id="username-reset" type="button">Reset password</button>
+<button class="outline" id="username-back" type="button" hidden>Back to sign in</button>
+<button class="outline" id="username-close" type="button">Close</button>
+</div>
 </dialog>
 <dialog id="account-dialog" aria-labelledby="progress-title">
 <h2 id="progress-title">My progress</h2>

@@ -29,7 +29,7 @@
   function render() {
     const { theme, size } = preferences;
     root.dataset.theme = theme === "system" ? (systemTheme.matches ? "dark" : "light") : theme;
-    root.style.fontSize = `${size * 1.125}%`;
+    root.style.fontSize = `calc(var(--base-font-size) * ${size / 100})`;
     for (const radio of radios) radio.checked = radio.value === theme;
     byId("text-size-status").textContent = `${size}% of the usual size`;
     smaller.setAttribute("aria-disabled", String(size === sizes[0]));

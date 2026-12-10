@@ -197,12 +197,12 @@ test("display settings restore the theme and cap and reset text size", () => {
   const storage = new Map([[key, JSON.stringify({ theme: "dark", size: 175 })]]);
   const { get } = browser("display-settings.js", storage);
   assert.equal(get("html").dataset.theme, "dark");
-  assert.equal(get("html").style.fontSize, "196.875%");
+  assert.equal(get("html").style.fontSize, "calc(var(--base-font-size) * 1.75)");
 
   get("text-larger").dispatch("click");
   get("text-larger").dispatch("click");
   assert.equal(get("text-size-status").textContent, "200% of the usual size");
-  assert.equal(browser("display-settings.js", storage).get("html").style.fontSize, "225%");
+  assert.equal(browser("display-settings.js", storage).get("html").style.fontSize, "calc(var(--base-font-size) * 2)");
 
   get("text-smaller").dispatch("click");
   assert.equal(get("text-size-status").textContent, "175% of the usual size");
