@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Start a FaceTime call and learn everyday iPhone tasks with clear, step-by-step guides.">
 <title>Phone at Your Pace · iPhone Help</title>
-<link rel="stylesheet" href="style.css?v=larger-text">
+<link rel="stylesheet" href="style.css?v=calmer-layout">
 <script src="display-settings.js?v=larger-text" defer></script>
 <script src="site.js?v=phone-format-2" defer></script>
 <script src="practice.js?v=account-progress" defer></script>
@@ -79,40 +79,36 @@
 <div class="welcome-hero">
 <div class="welcome-copy">
 <h1 id="account-title" tabindex="-1">Get comfortable with your iPhone</h1>
-<p id="account-intro">Sign in to save your progress.</p>
+<p id="account-intro">Practice calls, learn everyday iPhone skills, and set reminders. Sign in to save your progress.</p>
 <p id="account-loading" role="status">Checking for a saved sign-in…</p>
 <div class="actions" id="account-options" hidden>
 <button class="primary" id="account-google" type="button">Continue with Google</button>
 <button class="outline" id="account-username" type="button" aria-haspopup="dialog">Use a username</button>
 </div>
-<p class="account-note">Google may show our sign-in address, <strong>skgccetwjrbdyugecfgv.supabase.co</strong>.</p>
-<a class="secondary" href="https://accounts.google.com/signin/recovery">Recover your Google account</a>
+<details class="welcome-support">
+<summary>Help signing in</summary>
+<div class="steps">
+<p>Google may show our sign-in address, <strong>skgccetwjrbdyugecfgv.supabase.co</strong>.</p>
+<a href="https://accounts.google.com/signin/recovery">Recover your Google account</a>
+</div>
+</details>
 <p id="account-error" role="alert"></p>
 <button class="outline account-action" id="account-retry" type="button" hidden>Try again</button>
 <noscript>Turn on JavaScript in your browser to sign in.</noscript>
 </div>
 <img class="welcome-art" src="family-illustration.webp" width="1320" height="990" alt="">
 </div>
-<div class="welcome-preview">
-<h2>What you can do here</h2>
-<ul>
-<li><strong>Practice a FaceTime call</strong></li>
-<li><strong>Learn everyday iPhone skills</strong></li>
-<li><strong>Set medication reminders</strong></li>
-</ul>
-</div>
 </section>
 
 <section class="wrap home" id="home" aria-labelledby="home-title">
+<div class="home-intro">
 <h1 id="home-title">What would you like to learn?</h1>
 <p>Step-by-step help with your iPhone.</p>
-<ul class="topic-grid">
-<li><a class="topic-link" href="#call-section"><img src="guide-art/video-call.webp" width="160" height="160" alt=""><span>Make a video call</span></a></li>
-<li><a class="topic-link" href="#guide-photos"><img src="guide-art/photos.webp" width="160" height="160" alt=""><span>Share photos</span></a></li>
-<li><a class="topic-link" href="#guide-wifi"><img src="guide-art/wifi.webp" width="160" height="160" alt=""><span>Connect to Wi-Fi</span></a></li>
-<li><a class="topic-link" href="#guide-text"><img src="guide-art/text-size.webp" width="160" height="160" alt=""><span>Make text bigger</span></a></li>
-<li><a class="topic-link" href="#guide-scams"><img src="guide-art/scams.webp" width="160" height="160" alt=""><span>Spotting scams</span></a></li>
-<li><a class="topic-link" href="#guides"><img src="guide-art/all-guides.webp" width="160" height="160" alt=""><span>All iPhone guides</span></a></li>
+</div>
+<ul class="topic-list">
+<li><a class="topic-link" href="#call-section">Make a FaceTime call</a></li>
+<li><a class="topic-link" href="#guides">Learn everyday iPhone skills</a></li>
+<li><a class="topic-link" href="#reminders">Set medication reminders</a></li>
 </ul>
 </section>
 <section class="hero" id="call-section" aria-labelledby="hero-title">
